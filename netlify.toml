@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# The admin dashboard only runs on Cloudflare. Send anyone who lands here over.
+[[redirects]]
+  from = "/admin/*"
+  to = "https://ic4u-site.pages.dev/admin/"
+  status = 302
+  force = true

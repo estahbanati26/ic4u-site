@@ -1,0 +1,9 @@
+# Cloudflare Pages config for the ic4u-site project.
+name = "ic4u-site"
+pages_build_output_dir = "out"
+compatibility_date = "2026-06-01"
+
+# Website leads for the admin dashboard (I Connect 4 U only).
+[[kv_namespaces]]
+binding = "LEADS"
+id = "a5a6e35e9a414a0ea7ef237a9cb75ff4"
