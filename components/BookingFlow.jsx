@@ -6,6 +6,8 @@ import { SIZES, OWN, BRICK, WIRES, EXTRAS, money, mountPrice, calcQuote } from '
 const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Ba9uTv2f8Sb1EeZt70bJFu-ll71f6DSK_j9ka6T8r7PLCWOL3tIQtL9RvcbQfCdrbYq731Q2x?gv=true';
 // Job details are emailed here before the customer picks a time.
 const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/oldschoolcure.okc@gmail.com';
+// Job details are also saved to the admin dashboard (Cloudflare Pages Function).
+const DASHBOARD_ENDPOINT = 'https://ic4u-site.pages.dev/api/lead';
 
 const SERVICES = [
   { id: 'tv', name: 'TV mounting' },
@@ -38,6 +40,7 @@ export default function BookingFlow() {
   const [extras, setExtras] = useState([]);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
   const [notes, setNotes] = useState('');
   const [honey, setHoney] = useState('');
   const [errors, setErrors] = useState({});
@@ -72,6 +75,7 @@ export default function BookingFlow() {
     if (!isTv && !notes.trim()) e.notes = 'Tell us a little about the job.';
     if (!name.trim()) e.name = 'Enter your name.';
     if (phone.replace(/\D/g, '').length < 10) e.phone = 'Enter a 10-digit phone number.';
+    if (address.trim().length < 8) e.address = 'Enter the job address with city and zip.';
     return e;
   };
 
@@ -83,12 +87,14 @@ export default function BookingFlow() {
       _honey: honey,
       Name: name.trim(),
       Phone: phone.trim(),
+      Address: address.trim(),
       Service: serviceName,
     };
     if (isTv) {
       lead['TV size'] = SIZES.find(s => s.id === size).name;
       lead['Mount'] = q.ours ? 'We supply it' : 'Customer has one';
       lead['Wall'] = WALLS.find(w => w.id === wall).name;
+      lead['Wires'] = q.premium || wires === 'inwall' ? 'Hidden in the wall' : wires === 'cover' || q.ours ? 'Cord cover' : 'Tidied along the wall';
       lead['Estimate lines'] = q.lines.map(([n, p]) => `${n}: ${typeof p === 'number' ? money(p) : p}`).join(' | ');
       lead['Estimated total'] = money(q.total);
     }
@@ -103,20 +109,20 @@ export default function BookingFlow() {
     if (Object.keys(found).length) return;
     setSending(true);
     setSendFailed(false);
-    let sent = false;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
-    try {
-      const res = await fetch(LEAD_ENDPOINT, {
+    const data = payload();
+    const post = (url, body) =>
+      fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload()),
+        body: JSON.stringify(body),
         signal: controller.signal,
-      });
-      sent = res.ok;
-    } catch (err) {
-      sent = false;
-    }
+      }).then(r => r.ok).catch(() => false);
+    // Email alert + dashboard copy. Either one arriving counts as saved.
+    const dashboard = { ...data, source: window.location.hostname, estimateTotal: isTv ? q.total : null };
+    const results = await Promise.all([post(LEAD_ENDPOINT, data), post(DASHBOARD_ENDPOINT, dashboard)]);
+    const sent = results.some(Boolean);
     clearTimeout(timer);
     // Never lose the booking over a failed email: go on to the calendar either way.
     setSendFailed(!sent);
@@ -258,6 +264,9 @@ export default function BookingFlow() {
                   {errors.phone && <div className="bf-err" role="alert">{errors.phone}</div>}
                 </div>
               </div>
+              <label htmlFor="bf-address">Job address (street, city, zip)</label>
+              <input id="bf-address" type="text" autoComplete="street-address" value={address} onChange={e => setAddress(e.target.value)} />
+              {errors.address && <div className="bf-err" role="alert">{errors.address}</div>}
               <label htmlFor="bf-notes">{isTv ? 'Anything else? (more TVs, other AV work)' : 'Tell us about the job'}</label>
               <textarea id="bf-notes" value={notes} onChange={e => setNotes(e.target.value)} placeholder={isTv ? 'Optional' : 'Rooms, number of speakers or cameras, timeline — whatever you know.'} />
               {errors.notes && <div className="bf-err" role="alert">{errors.notes}</div>}
