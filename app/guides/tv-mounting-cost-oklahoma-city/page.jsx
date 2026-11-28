@@ -29,7 +29,7 @@ const LD = [
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://ic4u.us/' },
-      { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://ic4u.us/guides/tv-mounting-cost-oklahoma-city/' }
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://ic4u.us/guides/' }
     ]
   }
 ];
@@ -40,7 +40,7 @@ export default function Page() {
       {LD.map((o, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />)}
       <div className="subhero">
         <div className="wrap">
-          <div className="crumb"><Link href="/">Home</Link> › Guides › TV Mounting Cost in Oklahoma City</div>
+          <div className="crumb"><Link href="/">Home</Link> › <Link href="/guides/">Guides</Link> › TV Mounting Cost in Oklahoma City</div>
           <h1>TV mounting cost in Oklahoma City: <em>real 2026 prices</em>.</h1>
           <p>TV mounting in Oklahoma City costs <b>$125 to $299</b>. That&apos;s the whole answer — the rest of this guide explains exactly what moves the price, so you can know your number before anyone knocks on your door.</p>
           <Link className="btn" href="/quote/">Get my exact price in 30 seconds</Link>
