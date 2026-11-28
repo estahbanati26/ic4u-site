@@ -11,11 +11,18 @@ const PAGES = [
   ['/tv-mounting-edmond/', 'Edmond'],
   ['/tv-mounting-oklahoma-city/', 'Oklahoma City'],
   ['/tv-mounting-norman/', 'Norman'],
+  ['/tv-mounting-moore/', 'Moore'],
+  ['/tv-mounting-yukon/', 'Yukon'],
+  ['/tv-mounting-midwest-city/', 'Midwest City'],
+  ['/tv-mounting-mustang/', 'Mustang'],
+  ['/tv-mounting-guthrie/', 'Guthrie'],
+  ['/tv-mounting-piedmont/', 'Piedmont'],
+  ['/tv-mounting-del-city/', 'Del City'],
 ];
-const CITIES = ['Moore','Midwest City','Del City','Yukon','Mustang','Piedmont','Guthrie','Arcadia','Nichols Hills','The Village','Warr Acres','Bethany','Choctaw','Harrah','Jones','Luther','Newcastle','Tuttle','Blanchard','El Reno','Shawnee','Deer Creek'];
+const CITIES = ['Arcadia','Nichols Hills','The Village','Warr Acres','Bethany','Choctaw','Harrah','Jones','Luther','Newcastle','Tuttle','Blanchard','El Reno','Shawnee','Deer Creek'];
 
 const FAQ = [
-  ['What areas does I Connect 4 U serve?', 'We are based in Edmond, Oklahoma and serve the whole OKC metro: Edmond, Oklahoma City, Norman, ' + CITIES.join(', ') + '. If you are within about 45 minutes of Edmond, you are in our service area.'],
+  ['What areas does I Connect 4 U serve?', 'We are based in Edmond, Oklahoma and serve the whole OKC metro: ' + PAGES.map(p => p[1]).concat(CITIES).join(', ') + '. If you are within about 45 minutes of Edmond, you are in our service area.'],
   ['How soon can you come out?', 'Usually within the week. You can pick a time online, 7 days a week.']
 ];
 

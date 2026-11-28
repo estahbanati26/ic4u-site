@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { photo, photoAbs } from '../components/photos';
 import Ticker from '../components/Ticker';
 import QuoteBuilder from '../components/QuoteBuilder';
 import TheaterSim from '../components/TheaterSim';
@@ -13,7 +14,7 @@ export const metadata = {
     title: 'TV Mounting OKC & Edmond — From $125 | I Connect 4 U',
     description: 'Pro TV mounting & home theater install across the OKC metro. 4.9★, 300+ installs. Price your install online and book in 60 seconds.',
     url: 'https://ic4u.us/',
-    images: [{ url: 'https://production-next-images-cdn.thumbtack.com/i/498519005501972486/desktop/standard/fullscreen', width: 1200, height: 900, alt: 'Home theater installed by I Connect 4 U in the OKC metro' }]
+    images: [{ url: photoAbs('498519005501972486'), width: 1200, height: 900, alt: 'Home theater installed by I Connect 4 U in the OKC metro' }]
   }
 };
 
@@ -26,6 +27,11 @@ const FAQ = [
   ['Are you insured and background-checked?', <>Yes. I Connect 4 U LLC is insured and background-checked, with a 4.9-star rating across 300+ installs and three-time Thumbtack Top Pro status.</>],
   ['Do you install security cameras and run Cat5/Cat6 wiring?', <>Yes — wired PoE camera systems, Cat5e/Cat6 ethernet drops, structured wiring, and all low-voltage installs. Custom-quoted after a free walkthrough. <Link href="/low-voltage-wiring-okc/">Learn more →</Link></>],
   ['Do you install surround sound and home theater systems?', <>Yes — 5.1, 7.1, 7.2, and Dolby Atmos, plus theater rooms, projectors, and whole-home audio at $150–200 per speaker installed. <Link href="/home-theater-installation-okc/">Learn more →</Link></>],
+  ['Is it safe to put a TV above my fireplace?', <>Usually. Run the fire for 20–30 minutes and hold your hand on the wall where the TV will go — if it&apos;s too hot to keep your hand there, it&apos;s too hot for the TV. We check heat, height and what the wall is made of before we drill. <Link href="/guides/tv-mounting-over-fireplace/">Read the fireplace guide →</Link></>],
+  ['Do you install Samsung Frame TVs?', <>Yes. Frame and other art-style TVs install flush to the wall for <b>$250</b>, with the One Connect box placed nearby so only one thin cable runs to the TV. Over a brick or stone fireplace adds $75.</>],
+  ['What are your hours? Do you work weekends?', <>8am to 8pm, 7 days a week, including evenings and weekends. Most installs are on the schedule within the week. <Link href="/book/">Pick a time online →</Link></>],
+  ['Can you mount a TV in an apartment or rental?', <>Yes. We mount in apartments and rentals all over the metro. A paintable cord-cover raceway ($50) hides the cables without cutting drywall, which keeps it landlord-friendly.</>],
+  ['Can you mount more than one TV in the same visit?', <>Yes. Each TV is priced at the same flat package rate, and we can do the living room, bedrooms and patio in one trip, plus soundbars and device setup.</>],
 ];
 
 const FAQ_LD = {
@@ -40,6 +46,11 @@ const FAQ_LD = {
     ['Are you insured and background-checked?', 'Yes. I Connect 4 U LLC is insured and background-checked, with a 4.9-star rating across 300+ installs and three-time Thumbtack Top Pro status.'],
     ['Do you install security cameras and run Cat5/Cat6 network wiring?', 'Yes — wired PoE security camera systems, Cat5e/Cat6 ethernet drops, structured wiring, and all types of low-voltage installation across the OKC metro. These are custom-quoted after a free walkthrough.'],
     ['Do you install surround sound and home theater systems?', 'Yes — 5.1, 7.1, 7.2 and Dolby Atmos systems, plus full theater rooms, projectors, and whole-home audio, at $150–200 per speaker installed (wiring included). Exact quote after a free in-home walkthrough.'],
+    ['Is it safe to put a TV above my fireplace?', 'Usually. Run the fire for 20 to 30 minutes and hold your hand on the wall where the TV will go. If it is too hot to keep your hand there, it is too hot for the TV. We check heat, height and what the wall is made of before we drill.'],
+    ['Do you install Samsung Frame TVs?', 'Yes. Frame and other art-style TVs install flush to the wall for $250, with the One Connect box placed nearby so only one thin cable runs to the TV. Over a brick or stone fireplace adds $75.'],
+    ['What are your hours? Do you work weekends?', '8am to 8pm, 7 days a week, including evenings and weekends. Most installs are on the schedule within the week.'],
+    ['Can you mount a TV in an apartment or rental?', 'Yes. We mount in apartments and rentals all over the OKC metro. A paintable cord-cover raceway ($50) hides the cables without cutting drywall, which keeps it landlord-friendly.'],
+    ['Can you mount more than one TV in the same visit?', 'Yes. Each TV is priced at the same flat package rate, and we can do the living room, bedrooms and patio in one trip, plus soundbars and device setup.'],
   ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
 };
 
@@ -78,7 +89,7 @@ export default function Home() {
                 <span><b>10+</b> years</span>
               </div>
             </div>
-            <div className="hero-art" style={{ backgroundImage: 'linear-gradient(rgba(21,23,31,.45), rgba(21,23,31,.78)), url(https://production-next-images-cdn.thumbtack.com/i/498519005501972486/width/640.jpeg)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+            <div className="hero-art" style={{ backgroundImage: 'linear-gradient(rgba(21,23,31,.45), rgba(21,23,31,.78)), url(' + photo('498519005501972486') + ')', backgroundSize: 'cover', backgroundPosition: 'center' }}>
               <span className="from-badge">TV MOUNTING FROM</span>
               <div className="big">$125<small> / install</small></div>
               <div className="note" style={{ color: '#e6e8ee' }}>Our work, our photo — a home theater we built in the OKC metro. Free quotes on bigger jobs.</div>
@@ -241,9 +252,9 @@ export default function Home() {
               <p>Straight from real OKC-metro jobs — no stock photos anywhere on this site.</p>
             </div>
             <div className="gallery" style={{ margin: '0 0 22px' }}>
-              <img src="https://production-next-images-cdn.thumbtack.com/i/445544493443211267/width/640.jpeg" alt="Starfield-ceiling home theater installed by I Connect 4 U" loading="lazy" />
-              <img src="https://production-next-images-cdn.thumbtack.com/i/445544493704896520/width/640.jpeg" alt="LED-backlit TV mount with soundbar by I Connect 4 U" loading="lazy" />
-              <img src="https://production-next-images-cdn.thumbtack.com/i/445544493846822921/width/640.jpeg" alt="Clean structured wiring panel installed by I Connect 4 U" loading="lazy" />
+              <img src={photo("445544493443211267")} alt="Starfield-ceiling home theater installed by I Connect 4 U" loading="lazy" />
+              <img src={photo("445544493704896520")} alt="LED-backlit TV mount with soundbar by I Connect 4 U" loading="lazy" />
+              <img src={photo("445544493846822921")} alt="Clean structured wiring panel installed by I Connect 4 U" loading="lazy" />
             </div>
             <div style={{ textAlign: 'center' }}>
               <Link className="btn" href="/gallery/">See all job photos</Link>
@@ -306,7 +317,14 @@ export default function Home() {
               <Link className="area link" href="/tv-mounting-edmond/">Edmond</Link>
               <Link className="area link" href="/tv-mounting-oklahoma-city/">Oklahoma City</Link>
               <Link className="area link" href="/tv-mounting-norman/">Norman</Link>
-              {['Moore','Midwest City','Del City','Yukon','Mustang','Piedmont','Guthrie','Arcadia','Nichols Hills','The Village','Warr Acres','Bethany','Choctaw','Harrah','Jones','Luther','Newcastle','Tuttle','Blanchard','El Reno','Shawnee'].map(c => <span className="area" key={c}>{c}</span>)}
+              <Link className="area link" href="/tv-mounting-moore/">Moore</Link>
+              <Link className="area link" href="/tv-mounting-yukon/">Yukon</Link>
+              <Link className="area link" href="/tv-mounting-midwest-city/">Midwest City</Link>
+              <Link className="area link" href="/tv-mounting-mustang/">Mustang</Link>
+              <Link className="area link" href="/tv-mounting-guthrie/">Guthrie</Link>
+              <Link className="area link" href="/tv-mounting-piedmont/">Piedmont</Link>
+              <Link className="area link" href="/tv-mounting-del-city/">Del City</Link>
+              {['Arcadia','Nichols Hills','The Village','Warr Acres','Bethany','Choctaw','Harrah','Jones','Luther','Newcastle','Tuttle','Blanchard','El Reno','Shawnee'].map(c => <span className="area" key={c}>{c}</span>)}
             </div>
             <h3 style={{ fontFamily: 'var(--display, inherit)', fontSize: 15, margin: '18px 0 10px', color: 'var(--muted)' }}>OKC neighborhoods we&apos;re in every week</h3>
             <div className="areas">

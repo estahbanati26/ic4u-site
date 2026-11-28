@@ -28,6 +28,13 @@ export default function Footer() {
             <Link href="/tv-mounting-oklahoma-city/">TV Mounting OKC</Link>
             <Link href="/tv-mounting-edmond/">TV Mounting Edmond</Link>
             <Link href="/tv-mounting-norman/">TV Mounting Norman</Link>
+            <Link href="/tv-mounting-moore/">TV Mounting Moore</Link>
+            <Link href="/tv-mounting-yukon/">TV Mounting Yukon</Link>
+            <Link href="/tv-mounting-midwest-city/">TV Mounting Midwest City</Link>
+            <Link href="/tv-mounting-mustang/">TV Mounting Mustang</Link>
+            <Link href="/tv-mounting-guthrie/">TV Mounting Guthrie</Link>
+            <Link href="/tv-mounting-piedmont/">TV Mounting Piedmont</Link>
+            <Link href="/tv-mounting-del-city/">TV Mounting Del City</Link>
             <Link href="/service-areas/">All Service Areas</Link>
           </nav>
           <nav className="foot-links" aria-label="Company">

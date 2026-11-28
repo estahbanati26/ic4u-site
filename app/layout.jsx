@@ -2,6 +2,7 @@ import './globals.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import CallBar from '../components/CallBar';
+import { photoAbs } from '../components/photos';
 
 export const metadata = {
   metadataBase: new URL('https://ic4u.us'),
@@ -12,7 +13,7 @@ export const metadata = {
     siteName: 'I Connect 4 U',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: 'https://production-next-images-cdn.thumbtack.com/i/498519005501972486/desktop/standard/fullscreen', width: 1200, height: 900, alt: 'Home theater installed by I Connect 4 U in the OKC metro' }]
+    images: [{ url: photoAbs('498519005501972486'), width: 1200, height: 900, alt: 'Home theater installed by I Connect 4 U in the OKC metro' }]
   },
   twitter: { card: 'summary_large_image' }
 };
@@ -29,7 +30,7 @@ const BUSINESS_LD = {
   url: 'https://ic4u.us/',
   telephone: '+14692887126',
   priceRange: '$125 - $299',
-  image: 'https://production-next-images-cdn.thumbtack.com/i/498519005501972486/desktop/standard/fullscreen',
+  image: photoAbs('498519005501972486'),
   sameAs: [
     'https://www.thumbtack.com/profile/services/444888121324822537/',
     'https://share.google/fvrsaGc6M80uW8hMI'

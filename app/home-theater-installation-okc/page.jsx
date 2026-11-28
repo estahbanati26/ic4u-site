@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { photo, photoAbs } from '../../components/photos';
 import TheaterSim from '../../components/TheaterSim';
 import RoomDiagram from '../../components/RoomDiagram';
 
@@ -39,7 +40,7 @@ export default function Page() {
             <a className="btn" href="#simulator">Estimate my price range</a>{' '}
             <Link className="btn btn-ghost" href="/book/?service=theater" style={{ marginLeft: 10 }}>Book a free walkthrough</Link>
           </div>
-          <img src="https://production-next-images-cdn.thumbtack.com/i/445544493443211267/width/640.jpeg" alt="Starfield-ceiling home theater with recliners installed by I Connect 4 U in the OKC metro" style={{ width: '100%', borderRadius: 16, border: '1px solid rgba(255,255,255,.12)' }} />
+          <img src={photo("445544493443211267")} alt="Starfield-ceiling home theater with recliners installed by I Connect 4 U in the OKC metro" style={{ width: '100%', borderRadius: 16, border: '1px solid rgba(255,255,255,.12)' }} />
         </div>
       </div>
       <style>{`@media(max-width:880px){.subhero .wrap{grid-template-columns:1fr !important}}`}</style>

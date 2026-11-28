@@ -10,6 +10,7 @@ export const metadata = {
 const GUIDES = [
   ['/guides/tv-mounting-cost-oklahoma-city/', 'TV mounting cost in Oklahoma City (2026)', 'Real prices for mounts, in-wall wiring, fireplace installs and add-ons.'],
   ['/guides/hide-tv-wires-in-wall/', 'How to hide TV wires in the wall', 'Cord covers vs. in-wall wiring, what is safe, and what it costs.'],
+  ['/guides/tv-mounting-over-fireplace/', 'Mounting a TV over a fireplace', 'What it costs, the heat test, the right height, and what happens to the wires on brick.'],
   ['/vlog/', 'Install vlog', 'Video from real mounts and theater builds around the metro.'],
 ];
 

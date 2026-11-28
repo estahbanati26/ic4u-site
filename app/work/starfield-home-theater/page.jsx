@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { photo, photoAbs } from '../../../components/photos';
 
 export const metadata = {
   title: 'Project: Starfield-Ceiling Home Theater, OKC Metro | I Connect 4 U',
@@ -13,7 +14,7 @@ const LD = [
     author: { '@type': 'Organization', name: 'I Connect 4 U LLC', url: 'https://ic4u.us/' },
     publisher: { '@id': 'https://ic4u.us/#business' },
     datePublished: '2026-09-24', dateModified: '2026-09-24',
-    image: 'https://production-next-images-cdn.thumbtack.com/i/445544493443211267/width/640.jpeg',
+    image: photoAbs('445544493443211267'),
     mainEntityOfPage: 'https://ic4u.us/work/starfield-home-theater/'
   },
   {
@@ -38,7 +39,7 @@ export default function Page() {
             <p>A dedicated home theater we built in an OKC-metro home — starfield ceiling, screen wall, theater seating, and surround sound with every wire run where you can&apos;t see it. Our job, our photo.</p>
             <Link className="btn" href="/book/?service=theater">Book a free walkthrough</Link>
           </div>
-          <img src="https://production-next-images-cdn.thumbtack.com/i/445544493443211267/width/640.jpeg" alt="Dedicated home theater with starfield ceiling and screen wall built by I Connect 4 U in the OKC metro" style={{ width: '100%', borderRadius: 16, border: '1px solid rgba(255,255,255,.12)' }} />
+          <img src={photo("445544493443211267")} alt="Dedicated home theater with starfield ceiling and screen wall built by I Connect 4 U in the OKC metro" style={{ width: '100%', borderRadius: 16, border: '1px solid rgba(255,255,255,.12)' }} />
         </div>
       </div>
       <style>{`@media(max-width:880px){.subhero .wrap{grid-template-columns:1fr !important}}`}</style>

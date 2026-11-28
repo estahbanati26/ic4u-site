@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { photo, photoAbs } from '../../components/photos';
 
 export const metadata = {
   title: 'Low-Voltage Wiring & Security Camera Installation OKC | Cat5/Cat6 | I Connect 4 U',
@@ -47,7 +48,7 @@ export default function Page() {
             <p>Cat5e/Cat6 network drops, structured wiring, PoE camera systems, and every kind of low-voltage install — run clean, in-wall, by an insured local pro. Free walkthrough, itemized custom quote, no obligation.</p>
             <Link className="btn" href="/book/?service=wiring">Book a free walkthrough</Link>
           </div>
-          <img src="https://production-next-images-cdn.thumbtack.com/i/445544493846822921/width/640.jpeg" alt="Clean structured wiring panels installed by I Connect 4 U" style={{ width: '100%', borderRadius: 16, border: '1px solid rgba(255,255,255,.12)' }} />
+          <img src={photo("445544493846822921")} alt="Clean structured wiring panels installed by I Connect 4 U" style={{ width: '100%', borderRadius: 16, border: '1px solid rgba(255,255,255,.12)' }} />
         </div>
       </div>
       <style>{`@media(max-width:880px){.subhero .wrap{grid-template-columns:1fr !important}}`}</style>

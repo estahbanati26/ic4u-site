@@ -25,5 +25,13 @@ export default function sitemap() {
     { url: `${base}/work/`, priority: 0.7 },
     { url: `${base}/guides/`, priority: 0.6 },
     { url: `${base}/about/`, priority: 0.6 },
+    { url: `${base}/tv-mounting-moore/`, priority: 0.8 },
+    { url: `${base}/tv-mounting-yukon/`, priority: 0.8 },
+    { url: `${base}/tv-mounting-midwest-city/`, priority: 0.8 },
+    { url: `${base}/tv-mounting-mustang/`, priority: 0.8 },
+    { url: `${base}/tv-mounting-guthrie/`, priority: 0.8 },
+    { url: `${base}/tv-mounting-piedmont/`, priority: 0.8 },
+    { url: `${base}/tv-mounting-del-city/`, priority: 0.8 },
+    { url: `${base}/guides/tv-mounting-over-fireplace/`, priority: 0.7 },
   ].map(e => ({ ...e, lastModified: new Date() }));
 }
