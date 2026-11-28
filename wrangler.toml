@@ -7,3 +7,9 @@ compatibility_date = "2026-06-01"
 [[kv_namespaces]]
 binding = "LEADS"
 id = "a5a6e35e9a414a0ea7ef237a9cb75ff4"
+
+# Cloudflare Access (Zero Trust) app "IC4U Admin Dashboard". These are public
+# identifiers, not secrets. The admin pages verify the login token against them.
+[vars]
+ACCESS_TEAM_DOMAIN = "purple-mode-d6ef.cloudflareaccess.com"
+ACCESS_AUD = "5e0fe08ab6844cb298a82d8c01d962da772f232ec23ac0abfb1546f1ee41ff8e"
