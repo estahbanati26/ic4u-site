@@ -305,7 +305,8 @@ export default function Home() {
             <div className="areas">
               <Link className="area link" href="/tv-mounting-edmond/">Edmond</Link>
               <Link className="area link" href="/tv-mounting-oklahoma-city/">Oklahoma City</Link>
-              {['Norman','Moore','Midwest City','Del City','Yukon','Mustang','Piedmont','Guthrie','Arcadia','Nichols Hills','The Village','Warr Acres','Bethany','Choctaw','Harrah','Jones','Luther','Newcastle','Tuttle','Blanchard','El Reno','Shawnee'].map(c => <span className="area" key={c}>{c}</span>)}
+              <Link className="area link" href="/tv-mounting-norman/">Norman</Link>
+              {['Moore','Midwest City','Del City','Yukon','Mustang','Piedmont','Guthrie','Arcadia','Nichols Hills','The Village','Warr Acres','Bethany','Choctaw','Harrah','Jones','Luther','Newcastle','Tuttle','Blanchard','El Reno','Shawnee'].map(c => <span className="area" key={c}>{c}</span>)}
             </div>
             <h3 style={{ fontFamily: 'var(--display, inherit)', fontSize: 15, margin: '18px 0 10px', color: 'var(--muted)' }}>OKC neighborhoods we&apos;re in every week</h3>
             <div className="areas">

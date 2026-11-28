@@ -19,5 +19,11 @@ export default function sitemap() {
     { url: `${base}/guides/hide-tv-wires-in-wall/`, priority: 0.7 },
     { url: `${base}/work/starfield-home-theater/`, priority: 0.6 },
     { url: `${base}/vlog/`, priority: 0.5 },
+    { url: `${base}/security-camera-installation-okc/`, priority: 0.8 },
+    { url: `${base}/services/`, priority: 0.8 },
+    { url: `${base}/service-areas/`, priority: 0.7 },
+    { url: `${base}/work/`, priority: 0.7 },
+    { url: `${base}/guides/`, priority: 0.6 },
+    { url: `${base}/about/`, priority: 0.6 },
   ].map(e => ({ ...e, lastModified: new Date() }));
 }
