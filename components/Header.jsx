@@ -1,19 +1,20 @@
 import Link from 'next/link';
 
 const SERVICES = [
-  ['/#pricing', 'TV & Projector Installation'],
-  ['/home-theater-installation-okc/', 'Home Theater Setup'],
-  ['/whole-home-audio-okc/', 'Audio / Video Installation'],
-  ['/low-voltage-wiring-okc/', 'Security & Camera Systems'],
-  ['/low-voltage-wiring-okc/#network', 'Network & Structured Wiring'],
-  ['/#quote', 'Build a Quote'],
-  ['/quote/', 'Get a Free Quote'],
+  ['/tv-mounting-oklahoma-city/', 'TV Mounting'],
+  ['/home-theater-installation-okc/', 'Home Theater & Surround Sound'],
+  ['/whole-home-audio-okc/', 'Whole-Home & Outdoor Audio'],
+  ['/security-camera-installation-okc/', 'Security Cameras'],
+  ['/low-voltage-wiring-okc/', 'Network & Low-Voltage Wiring'],
+  ['/builders/', 'Builders & Contractors'],
+  ['/services/', 'All Services'],
 ];
 
 const AREAS = [
   ['/tv-mounting-edmond/', 'Edmond'],
   ['/tv-mounting-oklahoma-city/', 'Oklahoma City'],
-  ['/#areas', 'All Service Areas'],
+  ['/tv-mounting-norman/', 'Norman'],
+  ['/service-areas/', 'All Service Areas'],
 ];
 
 export default function Header() {
@@ -35,10 +36,10 @@ export default function Header() {
                 {AREAS.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
               </div>
             </div>
-            <Link href="/builders/">Builders</Link>
+            <Link href="/work/">Projects</Link>
             <Link href="/#pricing">Pricing</Link>
-            <Link href="/gallery/">Photos</Link>
-            <Link href="/#faq">FAQ</Link>
+            <Link href="/reviews/">Reviews</Link>
+            <Link href="/guides/">Guides</Link>
           </div>
           <div className="nav-cta">
             <a className="nav-phone" href="tel:+14692887126">📞 <span>(469) 288-7126</span></a>
@@ -48,12 +49,15 @@ export default function Header() {
               <div className="sheet">
                 <div className="grp">Services</div>
                 {SERVICES.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
-                <div className="grp">Builders</div>
-                <Link href="/builders/">Builders &amp; Contractors</Link>
                 <div className="grp">Areas</div>
                 {AREAS.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+                <div className="grp">Proof</div>
+                <Link href="/work/">Projects &amp; Photos</Link>
+                <Link href="/reviews/">Reviews</Link>
+                <Link href="/guides/">Guides</Link>
+                <Link href="/about/">About Amir</Link>
                 <div className="grp">Book</div>
-                <Link href="/gallery/">Job Photos</Link>
+                <Link href="/#pricing">Pricing</Link>
                 <Link href="/quote/">Get a Free Quote</Link>
                 <Link href="/book/">Book online</Link>
                 <a href="tel:+14692887126">Call (469) 288-7126</a>

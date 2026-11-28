@@ -15,28 +15,31 @@ export default function Footer() {
           </div>
           <nav className="foot-links" aria-label="Services">
             <b>Services</b>
-            <Link href="/#pricing">TV Mounting Prices</Link>
+            <Link href="/tv-mounting-oklahoma-city/">TV Mounting</Link>
             <Link href="/home-theater-installation-okc/">Home Theater OKC</Link>
             <Link href="/whole-home-audio-okc/">Whole-Home Audio</Link>
-            <Link href="/low-voltage-wiring-okc/">Cameras & Low-Voltage</Link>
+            <Link href="/security-camera-installation-okc/">Security Cameras</Link>
+            <Link href="/low-voltage-wiring-okc/">Network & Low-Voltage</Link>
             <Link href="/builders/">Builders & Contractors</Link>
+            <Link href="/services/">All Services</Link>
           </nav>
           <nav className="foot-links" aria-label="Areas">
             <b>Areas</b>
             <Link href="/tv-mounting-oklahoma-city/">TV Mounting OKC</Link>
             <Link href="/tv-mounting-edmond/">TV Mounting Edmond</Link>
             <Link href="/tv-mounting-norman/">TV Mounting Norman</Link>
-            <Link href="/#areas">All Service Areas</Link>
+            <Link href="/service-areas/">All Service Areas</Link>
           </nav>
           <nav className="foot-links" aria-label="Company">
             <b>Company</b>
-            <Link href="/book/">Book Online</Link>
-            <Link href="/#quote">Price My Install</Link>
-            <Link href="/guides/tv-mounting-cost-oklahoma-city/">TV Mounting Cost Guide</Link>
-            <Link href="/guides/hide-tv-wires-in-wall/">Hide TV Wires Guide</Link>
-            <Link href="/vlog/">Install Vlog</Link>
-            <Link href="/#faq">FAQ</Link>
+            <Link href="/about/">About Amir</Link>
+            <Link href="/work/">Projects & Photos</Link>
             <Link href="/reviews/">Reviews</Link>
+            <Link href="/guides/">Guides</Link>
+            <Link href="/vlog/">Install Vlog</Link>
+            <Link href="/#pricing">TV Mounting Prices</Link>
+            <Link href="/#faq">FAQ</Link>
+            <Link href="/book/">Book Online</Link>
           </nav>
         </div>
         <div className="foot-meta">
