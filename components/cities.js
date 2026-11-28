@@ -15,7 +15,7 @@ const GUTHRIE = ['/tv-mounting-guthrie/', 'Guthrie'];
 const PIEDMONT = ['/tv-mounting-piedmont/', 'Piedmont'];
 const DELCITY = ['/tv-mounting-del-city/', 'Del City'];
 
-const noTrip = name => [`Do you charge a trip fee to ${name}?`, `No. ${name} is inside our standard OKC-metro service area, so the published price is the full price, 7 days a week, 8am to 8pm.`];
+const noTrip = name => [`Do you charge a trip fee to ${name}?`, `No. ${name} is inside our standard OKC-metro service area, so the published price is the full price, 7 days a week, 9am to 5pm.`];
 const cost = name => [`How much does TV mounting cost in ${name}, OK?`, `TV mounting in ${name} costs $125 to $299 flat. Basic is $125 with your own mount (TVs up to 65 inches), Standard is $200 with a tilting mount included and cords concealed, and Premium is $299 for any size with a full-motion mount and wires hidden in-wall. Brick, stone or above-fireplace mounts add $75.`];
 
 export const CITIES = {

@@ -93,7 +93,7 @@ export default function Page() {
 
           <div className="ctaband">
             <h2>Put the TV where it belongs</h2>
-            <p>Book online — evenings and weekends, all over the OKC metro.</p>
+            <p>Book online — 7 days a week, all over the OKC metro.</p>
             <Link className="btn" href="/book/">Book online</Link>
           </div>
         </div>

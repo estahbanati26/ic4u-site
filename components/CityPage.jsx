@@ -78,7 +78,7 @@ export default function CityPage({ c }) {
           <h2>Why {c.name} homes book us</h2>
           <ul>
             <li><b>Flat prices, published online.</b> Build your exact quote in 30 seconds with the <Link href="/quote/">quote builder</Link>. The number you see is the number you pay.</li>
-            <li><b>Evenings and weekends.</b> 8am–8pm, 7 days a week, usually on the schedule within the week.</li>
+            <li><b>Open 7 days.</b> 9am–5pm including weekends, usually on the schedule within the week.</li>
             <li><b>Every wall type.</b> Drywall, plaster, brick, stone and tile, with the right anchors for each.</li>
             <li><b>Insured &amp; background-checked</b>, 3× Thumbtack Top Pro, with <Link href="/reviews/">195+ public reviews</Link>.</li>
           </ul>
@@ -95,7 +95,7 @@ export default function CityPage({ c }) {
 
           <div className="ctaband">
             <h2>Book your {c.name} TV mount</h2>
-            <p>Pick a time online — evenings and weekends included.</p>
+            <p>Pick a time online — 7 days a week, 9am to 5pm.</p>
             <Link className="btn" href="/book/">Book online</Link>
           </div>
         </div>

@@ -60,7 +60,7 @@ export default function Page() {
           <p><b>Extras most people add:</b> soundbar mount + setup $79 · device hookup $40 · WiFi/smart-TV apps $49 · old-TV haul-away $25.</p>
 
           <h2>Why we publish prices when nobody else in OKC does</h2>
-          <p>Call around the metro and you&apos;ll hear &quot;it depends — we&apos;ll come take a look.&quot; Marketplace apps quote hourly rates that grow with the job. We publish flat prices because the job is predictable when you&apos;ve done it 300+ times: tell us the TV size and wall, and the price you see is the price you pay. You can <Link href="/quote/">build your exact quote online</Link> or <Link href="/book/">book a time directly</Link> — evenings and weekends included, 8am–8pm, 7 days.</p>
+          <p>Call around the metro and you&apos;ll hear &quot;it depends — we&apos;ll come take a look.&quot; Marketplace apps quote hourly rates that grow with the job. We publish flat prices because the job is predictable when you&apos;ve done it 300+ times: tell us the TV size and wall, and the price you see is the price you pay. You can <Link href="/quote/">build your exact quote online</Link> or <Link href="/book/">book a time directly</Link> — weekends included, 9am–5pm, 7 days.</p>
 
           <h2>Cost by scenario</h2>
           <p>65&quot; on drywall, your mount, cords tidied — <b>$125</b>. · 75&quot; with our tilting mount, everything connected, cords concealed — <b>$200</b>. · 85&quot; over a brick fireplace, full-motion, wires in-wall — <b>$299 + $75 = $374</b>. · Frame TV flush to the wall — <b>$250</b>. · Add a soundbar to any of these — <b>+$79</b>.</p>

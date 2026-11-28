@@ -50,7 +50,7 @@ export default function Page() {
             <div className="cell"><b>3× Thumbtack Top Pro</b><span>Earned on real customer jobs.</span></div>
             <div className="cell"><b>Background-checked &amp; insured</b><span>In your home with both.</span></div>
             <div className="cell"><b>10+ years</b><span>Installing since 2015.</span></div>
-            <div className="cell"><b>Open 7 days</b><span>8 am to 8 pm, book online any time.</span></div>
+            <div className="cell"><b>Open 7 days</b><span>9 am to 5 pm, book online any time.</span></div>
           </div>
 
           <h2>How we work</h2>

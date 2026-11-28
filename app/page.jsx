@@ -29,7 +29,7 @@ const FAQ = [
   ['Do you install surround sound and home theater systems?', <>Yes — 5.1, 7.1, 7.2, and Dolby Atmos, plus theater rooms, projectors, and whole-home audio at $150–200 per speaker installed. <Link href="/home-theater-installation-okc/">Learn more →</Link></>],
   ['Is it safe to put a TV above my fireplace?', <>Usually. Run the fire for 20–30 minutes and hold your hand on the wall where the TV will go — if it&apos;s too hot to keep your hand there, it&apos;s too hot for the TV. We check heat, height and what the wall is made of before we drill. <Link href="/guides/tv-mounting-over-fireplace/">Read the fireplace guide →</Link></>],
   ['Do you install Samsung Frame TVs?', <>Yes. Frame and other art-style TVs install flush to the wall for <b>$250</b>, with the One Connect box placed nearby so only one thin cable runs to the TV. Over a brick or stone fireplace adds $75.</>],
-  ['What are your hours? Do you work weekends?', <>8am to 8pm, 7 days a week, including evenings and weekends. Most installs are on the schedule within the week. <Link href="/book/">Pick a time online →</Link></>],
+  ['What are your hours? Do you work weekends?', <>9am to 5pm, 7 days a week, including Saturdays and Sundays. Most installs are on the schedule within the week. <Link href="/book/">Pick a time online →</Link></>],
   ['Can you mount a TV in an apartment or rental?', <>Yes. We mount in apartments and rentals all over the metro. A paintable cord-cover raceway ($50) hides the cables without cutting drywall, which keeps it landlord-friendly.</>],
   ['Can you mount more than one TV in the same visit?', <>Yes. Each TV is priced at the same flat package rate, and we can do the living room, bedrooms and patio in one trip, plus soundbars and device setup.</>],
 ];
@@ -48,7 +48,7 @@ const FAQ_LD = {
     ['Do you install surround sound and home theater systems?', 'Yes — 5.1, 7.1, 7.2 and Dolby Atmos systems, plus full theater rooms, projectors, and whole-home audio, at $150–200 per speaker installed (wiring included). Exact quote after a free in-home walkthrough.'],
     ['Is it safe to put a TV above my fireplace?', 'Usually. Run the fire for 20 to 30 minutes and hold your hand on the wall where the TV will go. If it is too hot to keep your hand there, it is too hot for the TV. We check heat, height and what the wall is made of before we drill.'],
     ['Do you install Samsung Frame TVs?', 'Yes. Frame and other art-style TVs install flush to the wall for $250, with the One Connect box placed nearby so only one thin cable runs to the TV. Over a brick or stone fireplace adds $75.'],
-    ['What are your hours? Do you work weekends?', '8am to 8pm, 7 days a week, including evenings and weekends. Most installs are on the schedule within the week.'],
+    ['What are your hours? Do you work weekends?', '9am to 5pm, 7 days a week, including Saturdays and Sundays. Most installs are on the schedule within the week.'],
     ['Can you mount a TV in an apartment or rental?', 'Yes. We mount in apartments and rentals all over the OKC metro. A paintable cord-cover raceway ($50) hides the cables without cutting drywall, which keeps it landlord-friendly.'],
     ['Can you mount more than one TV in the same visit?', 'Yes. Each TV is priced at the same flat package rate, and we can do the living room, bedrooms and patio in one trip, plus soundbars and device setup.'],
   ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))

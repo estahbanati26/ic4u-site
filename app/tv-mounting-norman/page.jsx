@@ -22,7 +22,7 @@ const LD = [
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: [
       ['How much does TV mounting cost in Norman, OK?', 'TV mounting in Norman costs $125 to $299 flat. Basic is $125 with your own mount (up to 65 inches), Standard is $200 with a tilting mount included and cords concealed, and Premium is $299 for any size with a full-motion mount and wires hidden in-wall.'],
-      ['Do you charge a trip fee to Norman?', 'No. Norman is part of our standard OKC-metro service area — the published price is the full price, 7 days a week, 8am to 8pm.'],
+      ['Do you charge a trip fee to Norman?', 'No. Norman is part of our standard OKC-metro service area — the published price is the full price, 7 days a week, 9am to 5pm.'],
       ['Can you mount a TV in an apartment near campus?', 'Yes — we mount in apartments, rentals, and student housing all over Norman, and a cord-cover raceway ($50) keeps the install clean without opening walls.']
     ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
   },
@@ -60,7 +60,7 @@ export default function Page() {
           <h2>Why Norman homes book us</h2>
           <ul>
             <li><b>Flat prices, published online.</b> Build your exact quote in 30 seconds with the <Link href="/quote/">quote builder</Link> — the number you see is the number you pay.</li>
-            <li><b>Weekends and evenings.</b> 8am–8pm, 7 days — we work around kickoff, not the other way.</li>
+            <li><b>Open 7 days, weekends included.</b> 9am–5pm, 7 days — book around game day, not the other way.</li>
             <li><b>Every wall type.</b> Older Norman brick, new-build drywall, stone fireplaces in Summit Lakes and Carrington — right anchors, every time.</li>
             <li><b>Insured &amp; background-checked</b>, 3× Thumbtack Top Pro, with <Link href="/reviews/">195+ public reviews</Link>.</li>
           </ul>
@@ -77,7 +77,7 @@ export default function Page() {
 
           <div className="ctaband">
             <h2>Book your Norman TV mount</h2>
-            <p>Pick a time online — evenings and weekends included.</p>
+            <p>Pick a time online — 7 days a week, 9am to 5pm.</p>
             <Link className="btn" href="/book/">Book online</Link>
           </div>
         </div>
