@@ -37,6 +37,10 @@ export async function onRequestPost({ request, env }) {
   const total = Number(body.estimateTotal);
   lead.estimateTotal = Number.isFinite(total) && total > 0 && total < 100000 ? total : null;
   lead.source = clean(body.source).slice(0, 80);
+  // Set when the customer used an estimate link from the dashboard. Only stored,
+  // never used to change the original lead (this endpoint is public).
+  const ref = clean(body.ref);
+  if (/^lead:[0-9]+:[0-9a-f]{8}$/.test(ref)) lead.ref = ref;
   lead.createdAt = new Date().toISOString();
   lead.status = 'new';
   lead.adminNotes = '';

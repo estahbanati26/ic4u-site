@@ -266,3 +266,22 @@ footer.site{background:var(--ink);color:#fff;padding:48px 0 30px;margin-top:40px
 .bf-warn{border:1px solid #B3261E;color:#B3261E;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.92rem}
 .bf-warn a{color:inherit;font-weight:600}
 @media(max-width:600px){.bf-fields{grid-template-columns:1fr}.bf-recap{flex-direction:column;align-items:flex-start}}
+
+/* Admin estimate maker (/admin/estimate/) */
+.em{padding-bottom:40px}
+.em-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.em-head h1{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;margin:0 0 4px}
+.em .od{color:var(--muted);font-size:.85rem;margin-top:4px}
+.em-chips{display:flex;flex-wrap:wrap;gap:8px}
+.em-chip{border:1.5px solid var(--hair);background:var(--paper);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:inherit}
+.em-chip.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.em-msg{margin-top:16px;border:1px solid var(--hair);border-radius:14px;padding:16px;background:var(--paper)}
+.em-msg .lbl{font-family:'Space Grotesk',sans-serif;font-weight:600;margin-bottom:8px}
+.em-check{display:flex !important;align-items:center;gap:8px;font-weight:500 !important}
+.em .em-check input{width:auto}
+.em .em-text{min-height:220px;font-size:.92rem;line-height:1.45}
+.em-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.em-ok{color:#1E7A46;font-size:.88rem;margin-top:8px}
+.em .btn-ghost{border-color:var(--hair);color:var(--ink)}
+.em .btn-ghost:hover{background:var(--panel)}
+.em .qb-summary{position:static}
