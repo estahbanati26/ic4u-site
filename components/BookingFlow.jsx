@@ -5,7 +5,7 @@ import { SIZES, OWN, FRAME, MOUNTS, BRICK, WIRES, EXTRAS, money, mountPrice, cal
 // Google Appointment Schedules booking page (step 2).
 const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Ba9uTv2f8Sb1EeZt70bJFu-ll71f6DSK_j9ka6T8r7PLCWOL3tIQtL9RvcbQfCdrbYq731Q2x?gv=true';
 // Job details are emailed here before the customer picks a time.
-const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/oldschoolcure.okc@gmail.com';
+const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/arsalan.sta@gmail.com';
 // Job details are also saved to the admin dashboard (Cloudflare Pages Function).
 const DASHBOARD_ENDPOINT = 'https://ic4u-site.pages.dev/api/lead';
 
