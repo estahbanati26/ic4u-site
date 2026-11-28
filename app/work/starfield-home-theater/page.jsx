@@ -33,7 +33,7 @@ export default function Page() {
       <div className="subhero">
         <div className="wrap" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 30, alignItems: 'center' }}>
           <div>
-            <div className="crumb"><Link href="/">Home</Link> › <Link href="/gallery/">Our Work</Link> › Starfield Home Theater</div>
+            <div className="crumb"><Link href="/">Home</Link> › <Link href="/work/">Projects</Link> › Starfield Home Theater</div>
             <h1>Project spotlight: <em>a theater with its own night sky</em>.</h1>
             <p>A dedicated home theater we built in an OKC-metro home — starfield ceiling, screen wall, theater seating, and surround sound with every wire run where you can&apos;t see it. Our job, our photo.</p>
             <Link className="btn" href="/book/?service=theater">Book a free walkthrough</Link>
