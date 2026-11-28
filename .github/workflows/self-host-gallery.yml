@@ -1,0 +1,28 @@
+# Copies the job photos off Thumbtack's CDN into public/gallery/ and switches
+# the site to serve them from ic4u.us (components/photos.js SELF_HOSTED).
+# Runs once when this file changes; re-run any time from the Actions tab.
+name: Self-host gallery photos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/self-host-gallery.yml', 'components/photos.js']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download photos
+        run: bash scripts/fetch-gallery.sh
+      - name: Switch site to self-hosted photos
+        run: sed -i 's/^export const SELF_HOSTED = false;/export const SELF_HOSTED = true;/' components/photos.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/gallery components/photos.js
+          git diff --cached --quiet && { echo "Nothing to commit"; exit 0; }
+          git commit -m "Self-host gallery photos (served from ic4u.us, not Thumbtack)"
+          git push
