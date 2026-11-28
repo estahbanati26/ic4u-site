@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { SIZES, OWN, BRICK, WIRES, EXTRAS, money, mountPrice, calcQuote } from '../lib/pricing';
+import { SIZES, OWN, FRAME, MOUNTS, BRICK, WIRES, EXTRAS, money, mountPrice, calcQuote } from '../lib/pricing';
 
-// Google Appointment Schedules booking page (step 2).
-const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Ba9uTv2f8Sb1EeZt70bJFu-ll71f6DSK_j9ka6T8r7PLCWOL3tIQtL9RvcbQfCdrbYq731Q2x?gv=true';
+// Google Appointment Schedules booking page (step 2). Books onto the separate
+// "I Connect 4 U" calendar in the sales@oldschoolcure.com Google account.
+const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Sa6NJa1rOYeo2ySNMhFx900EtoFiuIwFjaqtRctHepXIR5ahhJviVnVBVhI1Y2nxaY-9YvrKX?gv=true';
 // Job details are emailed here before the customer picks a time.
-const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/oldschoolcure.okc@gmail.com';
+const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/arsalan.sta@gmail.com';
 // Job details are also saved to the admin dashboard (Cloudflare Pages Function).
 const DASHBOARD_ENDPOINT = 'https://ic4u-site.pages.dev/api/lead';
 
@@ -43,6 +44,7 @@ export default function BookingFlow() {
   const [address, setAddress] = useState('');
   const [notes, setNotes] = useState('');
   const [honey, setHoney] = useState('');
+  const [ref, setRef] = useState('');
   const [errors, setErrors] = useState({});
   const [step, setStep] = useState(1);
   const [sending, setSending] = useState(false);
@@ -54,7 +56,11 @@ export default function BookingFlow() {
     const p = new URLSearchParams(window.location.search);
     if (SERVICES.some(s => s.id === p.get('service'))) setService(p.get('service'));
     if (SIZES.some(s => s.id === p.get('size'))) setSize(p.get('size'));
-    if (['ours', 'mine'].includes(p.get('mount'))) setMount(p.get('mount'));
+    if (MOUNTS.includes(p.get('mount'))) setMount(p.get('mount'));
+    if (p.get('wall') === 'drywall') setWall('drywall');
+    // Estimate links sent from the admin dashboard carry the lead they came from.
+    const r = (p.get('ref') || '').match(/^([0-9]{13})-([0-9a-f]{8})$/);
+    if (r) setRef('lead:' + r[1] + ':' + r[2]);
     if (p.get('wall') === 'brick') setWall('brick');
     if (['none', 'cover', 'inwall'].includes(p.get('wires'))) setWires(p.get('wires'));
     if (p.get('extras')) setExtras(p.get('extras').split(',').filter(id => EXTRAS.some(e => e.id === id)));
@@ -92,9 +98,9 @@ export default function BookingFlow() {
     };
     if (isTv) {
       lead['TV size'] = SIZES.find(s => s.id === size).name;
-      lead['Mount'] = q.ours ? 'We supply it' : 'Customer has one';
+      lead['Mount'] = q.frame ? 'Frame / Art TV (flush)' : q.ours ? 'We supply it' : 'Customer has one';
       lead['Wall'] = WALLS.find(w => w.id === wall).name;
-      lead['Wires'] = q.premium || wires === 'inwall' ? 'Hidden in the wall' : wires === 'cover' || q.ours ? 'Cord cover' : 'Tidied along the wall';
+      lead['Wires'] = q.wiresIncluded || wires === 'inwall' ? 'Hidden in the wall' : wires === 'cover' || q.ours ? 'Cord cover' : 'Tidied along the wall';
       lead['Estimate lines'] = q.lines.map(([n, p]) => `${n}: ${typeof p === 'number' ? money(p) : p}`).join(' | ');
       lead['Estimated total'] = money(q.total);
     }
@@ -120,7 +126,7 @@ export default function BookingFlow() {
         signal: controller.signal,
       }).then(r => r.ok).catch(() => false);
     // Email alert + dashboard copy. Either one arriving counts as saved.
-    const dashboard = { ...data, source: window.location.hostname, estimateTotal: isTv ? q.total : null };
+    const dashboard = { ...data, source: window.location.hostname, estimateTotal: isTv ? q.total : null, ref };
     const results = await Promise.all([post(LEAD_ENDPOINT, data), post(DASHBOARD_ENDPOINT, dashboard)]);
     const sent = results.some(Boolean);
     clearTimeout(timer);
@@ -186,15 +192,19 @@ export default function BookingFlow() {
                   </div>
                 </div>
                 <div className="qb-step">
-                  <div className="lbl">Do you have a mount?</div>
-                  <div className="qb-opts two">
+                  <div className="lbl">Which mount?</div>
+                  <div className="qb-opts">
                     <Choice selected={q.ours} onClick={() => setMount('ours')}>
                       <div className="on"><span>No — bring one</span><span className="p">{money(mountPrice(size))}</span></div>
                       <div className="od">Mount included + every device connected</div>
                     </Choice>
-                    <Choice selected={!q.ours} onClick={() => setMount('mine')}>
+                    <Choice selected={mount === 'mine'} onClick={() => setMount('mine')}>
                       <div className="on"><span>Yes, I have one</span><span className="p">{money(OWN[size])}</span></div>
                       <div className="od">Install only</div>
+                    </Choice>
+                    <Choice selected={q.frame} onClick={() => setMount('frame')}>
+                      <div className="on"><span>Frame / Art TV</span><span className="p">{money(FRAME)}</span></div>
+                      <div className="od">Flush, no-gap mount, wires hidden</div>
                     </Choice>
                   </div>
                 </div>
@@ -212,7 +222,9 @@ export default function BookingFlow() {
                 </div>
                 <div className="qb-step">
                   <div className="lbl">How should the wires look?</div>
-                  {q.premium ? (
+                  {q.frame ? (
+                    <div className="bf-included">Wires hidden — included with the Frame install ✓</div>
+                  ) : q.premium ? (
                     <div className="bf-included">Wires run fully in-wall with a recessed outlet — included with Premium ✓</div>
                   ) : (
                     <div className="qb-opts">

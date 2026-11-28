@@ -28,7 +28,7 @@ export default function Quote() {
       </div>
       <main>
         <div className="wrap">
-          <form className="qform" name="quote-request" method="POST" action="https://formsubmit.co/oldschoolcure.okc@gmail.com">
+          <form className="qform" name="quote-request" method="POST" action="https://formsubmit.co/arsalan.sta@gmail.com">
             <input type="hidden" name="_subject" value="🔨 New quote request from ic4u.us" />
             <input type="hidden" name="_template" value="table" />
             <input type="hidden" name="_captcha" value="false" />

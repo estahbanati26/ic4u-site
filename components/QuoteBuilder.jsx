@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { SIZES, OWN, BRICK, WIRES, EXTRAS, money, mountPrice, calcQuote } from '../lib/pricing';
+import { SIZES, OWN, FRAME, BRICK, WIRES, EXTRAS, money, mountPrice, calcQuote, bookingParams } from '../lib/pricing';
 
 export default function QuoteBuilder() {
   const [size, setSize] = useState('s65');
@@ -14,12 +14,10 @@ export default function QuoteBuilder() {
   const toggleExtra = id => setExtras(e => (e.includes(id) ? e.filter(x => x !== id) : [...e, id]));
   const toggleWires = id => setWires(w => (w === id ? 'none' : id));
 
-  const params = new URLSearchParams({ size, mount, wires });
-  if (brick) params.set('wall', 'brick');
-  if (extras.length) params.set('extras', extras.join(','));
+  const params = bookingParams({ size, mount, wall: brick ? 'brick' : '', wires, extras });
 
-  const coverIncluded = q.ours;
-  const inwallIncluded = q.premium;
+  const coverIncluded = q.ours || q.frame;
+  const inwallIncluded = q.wiresIncluded;
 
   return (
     <div className="qb-grid">
@@ -35,16 +33,20 @@ export default function QuoteBuilder() {
           </div>
         </div>
         <div className="qb-step">
-          <div className="lbl">2 · Do you have a mount?</div>
-          <div className="qb-opts two">
+          <div className="lbl">2 · Which mount?</div>
+          <div className="qb-opts">
             <div className={'qb-opt' + (q.ours ? ' sel' : '')} onClick={() => setMount('ours')}>
               <div className="on"><span>No — bring one</span><span className="p">{money(mountPrice(size))}</span></div>
               <div className="od">Mount included + every device connected</div>
               <span className="qb-deal">★ Best value deal</span>
             </div>
-            <div className={'qb-opt' + (!q.ours ? ' sel' : '')} onClick={() => setMount('mine')}>
+            <div className={'qb-opt' + (mount === 'mine' ? ' sel' : '')} onClick={() => setMount('mine')}>
               <div className="on"><span>Yes, I have one</span><span className="p">{money(OWN[size])}</span></div>
               <div className="od">Install only — you provide the mount</div>
+            </div>
+            <div className={'qb-opt' + (q.frame ? ' sel' : '')} onClick={() => setMount('frame')}>
+              <div className="on"><span>Frame / Art TV</span><span className="p">{money(FRAME)}</span></div>
+              <div className="od">Flush, no-gap mount — wires hidden</div>
             </div>
           </div>
         </div>
@@ -53,11 +55,11 @@ export default function QuoteBuilder() {
           <div className="qb-opts two">
             <div className={'qb-opt' + (wires === 'cover' && !coverIncluded ? ' sel' : '') + (coverIncluded ? ' disabled' : '')} onClick={() => !coverIncluded && toggleWires('cover')}>
               <div className="on"><span>{WIRES.cover.name}</span><span className="p">+{money(WIRES.cover.price)}</span></div>
-              {coverIncluded && <div className="od">Included with our mount ✓</div>}
+              {coverIncluded && <div className="od">{q.frame ? 'Wires hidden with Frame install ✓' : 'Included with our mount ✓'}</div>}
             </div>
             <div className={'qb-opt' + (wires === 'inwall' && !inwallIncluded ? ' sel' : '') + (inwallIncluded ? ' disabled' : '')} onClick={() => !inwallIncluded && toggleWires('inwall')}>
               <div className="on"><span>{WIRES.inwall.name}</span><span className="p">+{money(WIRES.inwall.price)}</span></div>
-              <div className="od">{inwallIncluded ? 'Included free with Premium ✓' : 'Recessed outlet included'}</div>
+              <div className="od">{inwallIncluded ? (q.frame ? 'Included with Frame install ✓' : 'Included free with Premium ✓') : 'Recessed outlet included'}</div>
             </div>
             <div className={'qb-opt' + (brick ? ' sel' : '')} onClick={() => setBrick(b => !b)}>
               <div className="on"><span>{BRICK.name}</span><span className="p">+{money(BRICK.price)}</span></div>
@@ -82,7 +84,7 @@ export default function QuoteBuilder() {
         <div className="qb-total"><span className="t">Estimated total</span><span className="a">{money(q.total)}</span></div>
         {q.dealNote && <div className="qb-deposit"><b>{q.dealNote}</b></div>}
         <div className="qb-deposit">Includes: {q.includes.join(' · ')}</div>
-        <Link className="btn" href={'/book/?' + params.toString()}>Book this install — {money(q.total)}</Link>
+        <Link className="btn" href={'/book/?' + params}>Book this install — {money(q.total)}</Link>
         <div className="qb-note">Surround sound &amp; bigger jobs are custom-quoted free.</div>
       </div>
     </div>
