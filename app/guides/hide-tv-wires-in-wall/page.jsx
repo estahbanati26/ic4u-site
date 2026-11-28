@@ -28,7 +28,7 @@ const LD = [
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://ic4u.us/' },
-      { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://ic4u.us/guides/tv-mounting-cost-oklahoma-city/' },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://ic4u.us/guides/' },
       { '@type': 'ListItem', position: 3, name: 'Hide TV Wires', item: 'https://ic4u.us/guides/hide-tv-wires-in-wall/' }
     ]
   }
@@ -40,7 +40,7 @@ export default function Page() {
       {LD.map((o, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />)}
       <div className="subhero">
         <div className="wrap">
-          <div className="crumb"><Link href="/">Home</Link> › Guides › Hide TV Wires</div>
+          <div className="crumb"><Link href="/">Home</Link> › <Link href="/guides/">Guides</Link> › Hide TV Wires</div>
           <h1>Hiding TV wires: <em>what it really costs</em> and which way is right.</h1>
           <p>In the OKC metro it costs <b>$50</b> for a paintable cord cover or <b>$120</b> for true in-wall concealment with a recessed outlet — and in-wall is <b>free</b> inside our $299 Premium mount. Here&apos;s how each option looks, and what your wall allows.</p>
           <Link className="btn" href="/quote/">Price my install in 30 seconds</Link>
