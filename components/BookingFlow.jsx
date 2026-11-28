@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { SIZES, OWN, FRAME, MOUNTS, BRICK, WIRES, EXTRAS, money, mountPrice, calcQuote } from '../lib/pricing';
 
-// Google Appointment Schedules booking page (step 2).
-const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Ba9uTv2f8Sb1EeZt70bJFu-ll71f6DSK_j9ka6T8r7PLCWOL3tIQtL9RvcbQfCdrbYq731Q2x?gv=true';
+// Google Appointment Schedules booking page (step 2). Books onto the separate
+// "I Connect 4 U" calendar in the sales@oldschoolcure.com Google account.
+const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Sa6NJa1rOYeo2ySNMhFx900EtoFiuIwFjaqtRctHepXIR5ahhJviVnVBVhI1Y2nxaY-9YvrKX?gv=true';
 // Job details are emailed here before the customer picks a time.
 const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/arsalan.sta@gmail.com';
 // Job details are also saved to the admin dashboard (Cloudflare Pages Function).
