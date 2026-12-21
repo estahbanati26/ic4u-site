@@ -4,6 +4,7 @@ const SERVICES = [
   ['/tv-mounting-oklahoma-city/', 'TV Mounting'],
   ['/home-theater-installation-okc/', 'Home Theater & Surround Sound'],
   ['/whole-home-audio-okc/', 'Whole-Home & Outdoor Audio'],
+  ['/smart-home-automation-okc/', 'Smart Home & Automation'],
   ['/security-camera-installation-okc/', 'Security Cameras'],
   ['/low-voltage-wiring-okc/', 'Network & Low-Voltage Wiring'],
   ['/builders/', 'Builders & Contractors'],
@@ -43,7 +44,7 @@ export default function Header() {
           </div>
           <div className="nav-cta">
             <a className="nav-phone" href="tel:+14692887126">📞 <span>(469) 288-7126</span></a>
-            <Link className="btn-book" href="/book/">Book online</Link>
+            <Link className="btn-book" href="/quote/">Start a project</Link>
             <details className="mobile-nav">
               <summary>Menu</summary>
               <div className="sheet">
@@ -58,7 +59,7 @@ export default function Header() {
                 <Link href="/about/">About Amir</Link>
                 <div className="grp">Book</div>
                 <Link href="/#pricing">Pricing</Link>
-                <Link href="/quote/">Get a Free Quote</Link>
+                <Link href="/quote/">Start a Project / Free Quote</Link>
                 <Link href="/book/">Book online</Link>
                 <a href="tel:+14692887126">Call (469) 288-7126</a>
               </div>

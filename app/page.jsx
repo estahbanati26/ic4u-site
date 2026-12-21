@@ -5,10 +5,11 @@ import QuoteBuilder from '../components/QuoteBuilder';
 import TheaterSim from '../components/TheaterSim';
 import RoomDiagram from '../components/RoomDiagram';
 import { BasicArt, StandardArt, PremiumArt } from '../components/TierArt';
+import ServiceIcon from '../components/ServiceIcon';
 
 export const metadata = {
-  title: 'TV Mounting Oklahoma City & Edmond OK — From $125 | I Connect 4 U',
-  description: 'Professional TV mounting in Oklahoma City & Edmond from $125. Wires hidden in-wall, same-week appointments. 4.9★, 300+ installs, insured & background-checked. Price your install in 30 seconds and book online.',
+  title: 'TV Mounting, Home Theater & Smart Home — OKC & Edmond | I Connect 4 U',
+  description: 'Full AV and smart home integration in Oklahoma City & Edmond: TV mounting from $125, home theater, audio, cameras, WiFi, wiring and automation. 4.9★, 300+ installs, insured & background-checked. Price your install in 30 seconds and book online.',
   alternates: { canonical: 'https://ic4u.us/' },
   openGraph: {
     title: 'TV Mounting OKC & Edmond — From $125 | I Connect 4 U',
@@ -55,12 +56,14 @@ const FAQ_LD = {
 };
 
 const SERVICES = [
-  ['01', 'TV & Projector Installation', 'TV mounting from $125 — Basic, Standard, Premium, Frame TVs — plus ceiling projectors and fixed screens.', '/#pricing'],
-  ['02', 'Home Theater Setup', '5.1 to 11.2.4 Dolby Atmos at $150–200 per speaker, wiring included. Designed to your room.', '/home-theater-installation-okc/'],
-  ['03', 'Audio / Video Installation', 'Whole-home and commercial AV — Sonos, Bose, in-ceiling, outdoor and multi-zone audio, video distribution.', '/whole-home-audio-okc/'],
-  ['04', 'Security & Camera Systems', 'Wired PoE camera systems and video doorbells, installed and cabled right — no batteries, no WiFi dropouts.', '/low-voltage-wiring-okc/#cameras'],
-  ['05', 'Network & Structured Wiring', 'Cat5e/Cat6, coaxial, speaker and all low-voltage wiring — home-run panels, terminated, labeled, tested.', '/low-voltage-wiring-okc/#network'],
-  ['06', 'WiFi, Access Points & Bridges', 'Wired access points, building-to-building WiFi bridges, mesh systems, and networks that actually reach.', '/low-voltage-wiring-okc/#wifi'],
+  ['tv', 'TV & projector mounting', 'Flat-rate from $125. Frame TVs, fireplaces, projectors and screens, wires in the wall.', '/tv-mounting-oklahoma-city/'],
+  ['theater', 'Home theater & surround', '5.1 to 11.2.4 Dolby Atmos, media rooms, acoustic layout. $150–200 per speaker installed.', '/home-theater-installation-okc/'],
+  ['audio', 'Whole-home & outdoor audio', 'Sonos, Bose and in-ceiling speakers, patios, pools and multi-zone music.', '/whole-home-audio-okc/'],
+  ['smarthome', 'Smart home & automation', 'Lights, locks, thermostats, shades and scenes on one app or voice.', '/smart-home-automation-okc/'],
+  ['cameras', 'Security cameras', 'Wired PoE cameras and doorbells for homes, stores and warehouses.', '/security-camera-installation-okc/'],
+  ['network', 'Network & WiFi', 'Cat6 drops, access points, racks and bridges. WiFi that reaches every room.', '/low-voltage-wiring-okc/#network'],
+  ['wiring', 'Low-voltage wiring & prewire', 'Speaker, coax, Cat6 and conduit for new builds, remodels and finished walls.', '/builders/'],
+  ['commercial', 'Commercial AV', 'Offices, restaurants, gyms, churches and warehouses. Labor-only jobs welcome.', '/services/'],
 ];
 
 const THUMBTACK_URL = 'https://www.thumbtack.com/profile/services/444888121324822537/';
@@ -74,12 +77,12 @@ export default function Home() {
         <div className="wrap">
           <div className="hero">
             <div>
-              <div className="eyebrow-lt">Edmond · Oklahoma City · The Metro</div>
-              <h1>TV mounting done right. <em>Book it tonight.</em></h1>
-              <p className="sub">Skip the national booking sites. Book direct with a local pro — clean installs, hidden wires, and home theaters, usually within the week.</p>
+              <div className="eyebrow-lt">Full AV &amp; smart home integrator · Edmond · OKC</div>
+              <h1>Wired. Mounted. Connected. <em>One crew does it all.</em></h1>
+              <p className="sub">From one TV on the wall to a whole-home theater, camera and smart home system. We run the wire, mount the gear, set up the network and hand you one app that works.</p>
               <div className="hero-cta">
-                <Link className="btn" href="/book/">Book online</Link>
-                <Link className="btn btn-ghost" href="/quote/">Get a free quote</Link>
+                <Link className="btn" href="/quote/">Start a project</Link>
+                <Link className="btn btn-ghost" href="/book/">Book a TV install</Link>
               </div>
               <div className="creds">
                 <span><b>★ 180+</b> five-star reviews</span>
@@ -90,9 +93,15 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-art" style={{ backgroundImage: 'linear-gradient(rgba(21,23,31,.45), rgba(21,23,31,.78)), url(' + photo('498519005501972486') + ')', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-              <span className="from-badge">TV MOUNTING FROM</span>
-              <div className="big">$125<small> / install</small></div>
-              <div className="note" style={{ color: '#e6e8ee' }}>Our work, our photo — a home theater we built in the OKC metro. Free quotes on bigger jobs.</div>
+              <span className="from-badge">ONE CREW · EVERY LAYER</span>
+              <ul className="stack">
+                <li><b>Wiring</b><span>Cat6, speaker, coax, prewire</span></li>
+                <li><b>Mounting</b><span>TVs, projectors, cameras</span></li>
+                <li><b>Network</b><span>Racks, WiFi, access points</span></li>
+                <li><b>Systems</b><span>Theater, audio, security</span></li>
+                <li><b>Control</b><span>Smart home, one app</span></li>
+              </ul>
+              <div className="note" style={{ color: '#e6e8ee' }}>Our photo: a theater we built in the OKC metro.</div>
             </div>
           </div>
         </div>
@@ -101,7 +110,41 @@ export default function Home() {
       <Ticker />
 
       <main>
-        <section id="pricing">
+        <section id="services">
+          <div className="wrap">
+            <div className="sec-head">
+              <div className="eyebrow">Everything We Install · Commercial &amp; Residential</div>
+              <h2>Everything low-voltage, under one roof</h2>
+              <p>Homes, new builds, offices and warehouses across the OKC metro. Pick one service or hand us the whole project.</p>
+            </div>
+            <div className="svc-grid">
+              {SERVICES.map(([id, nm, nd, href]) => (
+                <div className="svc-card" key={id}>
+                  <span className="ic"><ServiceIcon id={id} /></span>
+                  <h3>{nm}</h3>
+                  <p>{nd}</p>
+                  <div className="lk"><Link href={href}>Learn more</Link><Link href={'/quote/?service=' + id}>Request this →</Link></div>
+                </div>
+              ))}
+            </div>
+            <div className="process">
+              <div><b>1 · Request</b><span>Tell us the job in 2 minutes, or call.</span></div>
+              <div><b>2 · Walkthrough</b><span>Free site visit or video call for bigger jobs.</span></div>
+              <div><b>3 · Written quote</b><span>Line by line. 50% deposit books the date.</span></div>
+              <div><b>4 · Install</b><span>Labeled, tested, cleaned up, walked through.</span></div>
+              <div><b>5 · Support</b><span>Workmanship warranty and a direct line to Amir.</span></div>
+            </div>
+            <div className="ctaband" style={{ textAlign: 'left', display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between', marginBottom: 0 }}>
+              <div style={{ flex: '1 1 320px' }}>
+                <h2>Builders &amp; contractors</h2>
+                <p style={{ marginBottom: 0 }}>Low-voltage prewire for new homes and buildouts — Cat6, coax, TV and media-wall boxes, on your schedule, labeled and tested.</p>
+              </div>
+              <Link className="btn" href="/builders/">See prewire services</Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="pricing" style={{ background: 'var(--panel)' }}>
           <div className="wrap">
             <div className="sec-head">
               <div className="eyebrow">TV Mounting Prices</div>
@@ -160,31 +203,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section style={{ background: 'var(--panel)' }}>
-          <div className="wrap">
-            <div className="sec-head">
-              <div className="eyebrow">Everything We Install · Commercial &amp; Residential</div>
-              <h2>One pro. The whole job.</h2>
-              <p>Homes, offices, restaurants, and retail across the OKC metro — same clean wiring discipline everywhere.</p>
-            </div>
-            <div className="numlist">
-              {SERVICES.map(([num, nm, nd, href]) => (
-                <Link className="numrow" href={href} key={num}>
-                  <span className="num">{num}</span>
-                  <span><span className="nm">{nm}</span><div className="nd">{nd}</div></span>
-                  <span className="go">Explore →</span>
-                </Link>
-              ))}
-            </div>
-            <div className="ctaband" style={{ textAlign: 'left', display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between', marginBottom: 0 }}>
-              <div style={{ flex: '1 1 320px' }}>
-                <h2>Builders &amp; contractors</h2>
-                <p style={{ marginBottom: 0 }}>Low-voltage prewire for new homes and buildouts — Cat6, coax, TV and media-wall boxes, on your schedule, labeled and tested.</p>
-              </div>
-              <Link className="btn" href="/builders/">See prewire services</Link>
-            </div>
-          </div>
-        </section>
 
         <section>
           <div className="wrap">

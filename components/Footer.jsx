@@ -6,10 +6,10 @@ export default function Footer() {
       <div className="wrap">
         <div className="foot">
           <div>
-            <h2>Ready to mount up?</h2>
-            <p>Book your install with Amir today. Local, insured, and background-checked — serving the entire OKC metro.</p>
+            <h2>Ready to start a project?</h2>
+            <p>One TV or a whole building. Tell Amir what you need: local, insured and background-checked, serving the entire OKC metro.</p>
             <div className="fcta">
-              <Link className="btn" href="/book/">Book online</Link>
+              <Link className="btn" href="/quote/">Start a project</Link>
               <a className="btn btn-ghost" href="tel:+14692887126">📞 (469) 288-7126</a>
             </div>
           </div>
@@ -18,6 +18,7 @@ export default function Footer() {
             <Link href="/tv-mounting-oklahoma-city/">TV Mounting</Link>
             <Link href="/home-theater-installation-okc/">Home Theater OKC</Link>
             <Link href="/whole-home-audio-okc/">Whole-Home Audio</Link>
+            <Link href="/smart-home-automation-okc/">Smart Home &amp; Automation</Link>
             <Link href="/security-camera-installation-okc/">Security Cameras</Link>
             <Link href="/low-voltage-wiring-okc/">Network & Low-Voltage</Link>
             <Link href="/builders/">Builders & Contractors</Link>

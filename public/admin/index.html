@@ -4,82 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Leads | I Connect 4 U admin</title>
+<title>Orders | I Connect 4 U admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#15171F;--amber:#F2A93B;--amber-deep:#B8730F;--paper:#fff;--panel:#F5F4F0;--hair:#E6E4DD;--muted:#6B7180;--red:#B3261E;--green:#1E7A46}
+:root{--ink:#15171F;--ink2:#1d2029;--amber:#F2A93B;--amber-deep:#B8730F;--paper:#fff;--panel:#F5F4F0;--hair:#E6E4DD;--muted:#6B7180;--red:#B3261E;--green:#1E7A46;--blue:#2856B8}
 *{box-sizing:border-box}
+html,body{overflow-x:hidden}
 body{margin:0;background:var(--panel);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45}
-h1,h2,.num,.name,.tot{font-family:'Space Grotesk',sans-serif}
-header{background:var(--ink);color:#fff;padding:14px 16px}
-.bar{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-h1{font-size:1.15rem;margin:0;flex:1}
+h1,h2,h3,.num,.nm,.amt{font-family:'Space Grotesk',sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+header{background:var(--ink);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:20}
+.bar{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:1.1rem;margin:0;flex:1;white-space:nowrap}
 h1 span{color:var(--amber)}
-.who{font-size:.8rem;color:#B9BDC9}
-button{font:inherit;cursor:pointer}
-.btn{background:var(--amber);color:var(--ink);border:0;border-radius:9px;padding:9px 14px;font-weight:600}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--hair)}
+.who{font-size:.78rem;color:#B9BDC9}
+.btn{background:var(--amber);color:var(--ink);border:0;border-radius:9px;padding:9px 14px;font-weight:600;text-decoration:none;display:inline-block;font-size:.9rem;white-space:nowrap}
+.btn:hover{filter:brightness(.95)}
+.btn.ghost{background:var(--paper);border:1.5px solid var(--hair)}
 .btn.dark{background:transparent;color:#fff;border:1.5px solid #3A3E4C}
 .btn.danger{background:transparent;color:var(--red);border:1.5px solid var(--hair)}
 .btn:disabled{opacity:.55;cursor:wait}
-main{max-width:1040px;margin:0 auto;padding:16px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.tile{background:var(--paper);border:1px solid var(--hair);border-radius:12px;padding:12px 14px}
-.tile .lbl{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.tile .num{font-size:1.55rem;font-weight:700;margin-top:2px}
+main{max-width:1400px;margin:0 auto;padding:14px 16px 60px}
+.demo{background:#FFF4DE;border:1px solid #F2D49B;color:#6b4a0f;border-radius:10px;padding:9px 12px;font-size:.86rem;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}
+.tile{background:var(--paper);border:1px solid var(--hair);border-radius:12px;padding:11px 13px}
+.tile .lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tile .num{font-size:1.45rem;font-weight:700;margin-top:2px}
+.tile.hot .num{color:var(--amber-deep)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.chip{background:var(--paper);border:1.5px solid var(--hair);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:500;color:var(--ink)}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg{display:inline-flex;background:var(--paper);border:1.5px solid var(--hair);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:7px;font-weight:600;font-size:.86rem}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 #search{flex:1;min-width:180px;padding:9px 12px;border:1.5px solid var(--hair);border-radius:9px;font:inherit;background:var(--paper)}
-.lead{background:var(--paper);border:1px solid var(--hair);border-radius:14px;padding:14px 16px;margin-bottom:12px}
-.lead.new{border-left:5px solid var(--amber)}
-.top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
-.name{font-size:1.15rem;font-weight:600}
-.sub{color:var(--muted);font-size:.84rem}
-.grow{flex:1;min-width:180px}
-.tot{font-size:1.35rem;font-weight:700;white-space:nowrap}
-select,input[type=number],textarea{font:inherit;border:1.5px solid var(--hair);border-radius:9px;padding:8px 10px;background:var(--paper);color:var(--ink)}
+select,input,textarea{font:inherit;border:1.5px solid var(--hair);border-radius:9px;padding:8px 10px;background:var(--paper);color:var(--ink);width:100%}
 select:focus,input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:12px 0}
-.fact .k{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.lines{border-top:1px solid var(--hair);margin-top:8px;padding-top:8px}
-.line{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;padding:2px 0}
-.note{background:var(--panel);border-radius:9px;padding:9px 11px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.acts a{text-decoration:none;display:inline-block}
-.mine{display:grid;grid-template-columns:150px 1fr;gap:10px;margin-top:12px;align-items:start}
-.mine label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px}
-.mine input,.mine textarea{width:100%}
-textarea{min-height:64px;resize:vertical}
-.foot{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+textarea{min-height:70px;resize:vertical}
+/* board */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,1fr);gap:10px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.col{background:#ECEAE3;border-radius:12px;padding:8px;min-height:180px;scroll-snap-align:start}
+.col h3{font-size:.82rem;margin:4px 6px 8px;display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.04em}
+.col h3 i{font-style:normal;color:var(--muted);font-weight:500}
+.col.over{outline:2px dashed var(--amber)}
+.ocard{background:var(--paper);border:1px solid var(--hair);border-radius:10px;padding:10px 11px;margin-bottom:8px;cursor:pointer;display:block;width:100%;text-align:left}
+.ocard:hover{border-color:var(--amber)}
+.ocard.new{border-left:4px solid var(--amber)}
+.ocard .nm{font-weight:600;font-size:.98rem}
+.ocard .sv{color:var(--muted);font-size:.8rem;margin-top:1px}
+.ocard .ft{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:.78rem;color:var(--muted)}
+.ocard .ft b{color:var(--ink);font-family:'Space Grotesk',sans-serif}
+.tag{display:inline-block;font-size:.7rem;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--panel);color:var(--muted);margin-top:6px;margin-right:4px}
+.tag.warn{background:#FDECEA;color:var(--red)}
+.tag.ok{background:#EAF5EE;color:var(--green)}
+.tag.when{background:#E8EEFB;color:var(--blue)}
+/* list */
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--hair);font-size:.88rem;vertical-align:top}
+th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#FAFAF8}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#FFFBF2}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.75rem;font-weight:600;background:var(--panel);white-space:nowrap}
+.empty{background:var(--paper);border:1px dashed var(--hair);border-radius:12px;padding:26px;text-align:center;color:var(--muted)}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(21,23,31,.45);z-index:30;display:none}
+.scrim.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(620px,100vw);background:var(--paper);z-index:31;overflow-y:auto;transform:translateX(100%);transition:transform .2s ease;box-shadow:-20px 0 40px rgba(0,0,0,.18)}
+.drawer.open{transform:none}
+.dh{background:var(--ink);color:#fff;padding:16px 18px;position:sticky;top:0;z-index:2}
+.dh .row{display:flex;gap:10px;align-items:flex-start}
+.dh h2{margin:0;font-size:1.3rem;flex:1}
+.dh .sub{color:#B9BDC9;font-size:.84rem;margin-top:3px}
+.x{background:none;border:1.5px solid #3A3E4C;color:#fff;border-radius:8px;width:34px;height:34px;font-size:1.1rem;flex-shrink:0}
+.stages{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.stages button{flex:1 0 auto;padding:6px 9px!important;border:0;border-radius:6px;padding:6px 4px;font-size:.68rem;font-weight:600;background:#2A2E3A;color:#9AA0AE;white-space:nowrap}
+.stages button.past{background:#4a3a1c;color:#F2D49B}
+.stages button.cur{background:var(--amber);color:var(--ink)}
+.stages button.lost.cur{background:var(--red);color:#fff}
+.db{padding:16px 18px}
+.sect{margin-bottom:18px}
+.sect h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px 14px}
+.kv .k{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kv .v{overflow-wrap:anywhere}
+.svc{border:1px solid var(--hair);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.svc b{font-family:'Space Grotesk',sans-serif}
+.svc ul{margin:6px 0 0;padding-left:18px;font-size:.9rem}
+.note{background:var(--panel);border-radius:9px;padding:9px 11px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 label,.full label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px}
+.full{margin-top:10px}
+.money{display:flex;justify-content:space-between;background:var(--panel);border-radius:9px;padding:9px 12px;margin-top:10px;font-size:.9rem}
+.money b{font-family:'Space Grotesk',sans-serif}
+.hist{list-style:none;margin:0;padding:0;border-left:2px solid var(--hair)}
+.hist li{padding:0 0 10px 14px;position:relative;font-size:.88rem}
+.hist li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--amber)}
+.hist time{display:block;color:var(--muted);font-size:.75rem}
+.foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--hair);padding:12px 18px}
 .saved{color:var(--green);font-size:.85rem}
 .err{color:var(--red);font-size:.85rem}
-.link{background:#EAF5EE;color:var(--green);border-radius:9px;padding:8px 11px;margin-top:8px;font-size:.88rem}
-details.sent{margin-top:8px;font-size:.88rem}
-details.sent summary{cursor:pointer;color:var(--muted)}
-.empty{background:var(--paper);border:1px dashed var(--hair);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
-@media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}.mine{grid-template-columns:1fr}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.hide-sm{display:none}h1{font-size:1rem}.board{grid-auto-columns:82vw}}
 </style>
 </head>
 <body>
 <header><div class="bar">
-  <h1>I Connect <span>4</span> U · Leads</h1>
-  <span class="who" id="who"></span>
-  <a class="btn" href="/admin/estimate/" style="text-decoration:none">+ New estimate</a>
-  <button class="btn dark" id="refresh" type="button">Refresh</button>
+  <h1>I Connect <span>4</span> U · Orders</h1>
+  <span class="who hide-sm" id="who"></span>
+  <button class="btn" id="add" type="button">+ New order</button>
+  <a class="btn dark hide-sm" href="/admin/estimate/">TV estimate</a>
+  <button class="btn dark" id="refresh" type="button" aria-label="Refresh">↻</button>
 </div></header>
 <main>
+  <div id="demo"></div>
   <div class="tiles" id="tiles"></div>
   <div class="tools" id="tools"></div>
-  <div id="list"><div class="empty">Loading leads…</div></div>
+  <div id="view"><div class="empty">Loading orders…</div></div>
 </main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Order details"></aside>
 <script>
-const STATUS = { new: 'New', contacted: 'Contacted', booked: 'Booked', done: 'Done', lost: 'Lost' };
-let leads = [], filter = 'open', query = '';
+// Order stages, in the order a job moves. 'booked' = Scheduled, 'done' = Completed.
+const STAGES = [
+  ['new', 'New'], ['contacted', 'Contacted'], ['walkthrough', 'Walkthrough'], ['quoted', 'Quote sent'],
+  ['booked', 'Scheduled'], ['in_progress', 'In progress'], ['done', 'Completed'], ['paid', 'Paid'], ['lost', 'Lost']
+];
+const LABEL = Object.fromEntries(STAGES);
+const OPEN = ['new', 'contacted', 'walkthrough', 'quoted', 'booked', 'in_progress', 'done'];
+const SVC = { tv: 'TV & projector mounting', theater: 'Home theater & surround', audio: 'Whole-home & outdoor audio', cameras: 'Security cameras & doorbells', network: 'Network, WiFi & Cat6', smarthome: 'Smart home & automation', wiring: 'Low-voltage wiring & prewire', commercial: 'Commercial AV' };
+const QL = {
+  count: 'How many', size: 'Largest size', wall: 'Surface', mount: 'Mount', wires: 'Wires', extras: 'Also', layout: 'Layout', room: 'Room', gear: 'Equipment',
+  speakers: 'Speakers', zones: 'Zones', where: 'Where', system: 'System', existing: 'Existing', drops: 'Drops', need: 'Needs', problem: 'Problem',
+  what: 'What', platform: 'Platform', kind: 'Kind', stage: 'Stage', type: 'Space', sqft: 'Sq ft'
+};
+let orders = [], stage = 'open', query = '', mode = 'board', demo = false, user = '';
 const $ = id => document.getElementById(id);
-const money = n => '$' + Math.round(n).toLocaleString();
+const money = n => '$' + Math.round(n || 0).toLocaleString();
 function el(tag, attrs, ...kids) {
   const n = document.createElement(tag);
   for (const k in attrs || {}) {
@@ -91,113 +153,282 @@ function el(tag, attrs, ...kids) {
   return n;
 }
 function ago(iso) {
+  if (!iso) return '';
   const m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
   if (m < 60) return m + ' min ago';
   if (m < 1440) return Math.round(m / 60) + ' hr ago';
-  return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ', ' + new Date(iso).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  if (m < 10080) return Math.round(m / 1440) + ' d ago';
+  return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
-const value = l => (l.finalPrice != null ? l.finalPrice : l.estimateTotal) || 0;
+const when = v => v ? new Date(v.length === 10 ? v + 'T12:00' : v).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', ...(v.length > 10 ? { hour: 'numeric', minute: '2-digit' } : {}) }) : '';
+const value = o => (o.finalPrice != null ? o.finalPrice : o.estimateTotal) || 0;
+const balance = o => Math.max(0, value(o) - (o.paid != null ? o.paid : (o.deposit || 0)));
+const services = o => o.request ? o.request.services.map(id => SVC[id] || id).join(' + ') : (o.Service || 'Job');
+const stale = o => o.status === 'new' && Date.now() - new Date(o.createdAt) > 2 * 3600000;
+
+/* ---------- data: live API, or a demo copy when this is a preview ---------- */
+const DEMO_KEY = 'ic4u_demo_board';
+function seed() {
+  const d = n => new Date(Date.now() - n * 3600000).toISOString();
+  const day = n => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+  return [
+    { id: 'lead:s1', Name: 'Global Bite Co.', Phone: '(405) 555-0142', Address: '306 N Meridian Ave, Suite C, Oklahoma City, OK 73107', Service: 'Cameras + Network', status: 'quoted', createdAt: d(72), finalPrice: 9900, source: 'Phone',
+      request: { services: ['cameras', 'network'], answers: { cameras: { count: 27, where: ['Inside', 'Warehouse / high ceilings', 'Parking lot / gates'], gear: 'Wiring only, for now' }, network: { drops: 27, need: ['Rack / patch panel cleanup'] } }, property: 'Business', timeline: 'Within 2 weeks', budget: '$5,000–15,000', contact: 'Call', company: 'Global Bite Co.' },
+      adminNotes: '22 ft ceilings, 12 drop poles. Customer renting the lift. 50% deposit to start.', history: [{ at: d(72), what: 'Order added by hand (Phone)' }, { at: d(30), what: 'Quote set to $9,900' }, { at: d(30), what: 'Moved to Quote sent' }] },
+    { id: 'lead:s2', Name: 'Megan R.', Phone: '(405) 555-0187', Address: 'Edmond, OK 73013', Service: 'TV mounting', status: 'new', createdAt: d(3), estimateTotal: 299, source: 'ic4u.us',
+      request: { services: ['tv'], answers: { tv: { count: 1, size: '76–85"', wall: ['Over a fireplace'], mount: 'Supply a full-motion mount', wires: 'Hide in the wall', extras: ['Soundbar'] } }, property: 'House', timeline: 'ASAP', contact: 'Text' }, Notes: 'Brick fireplace, outlet is on the left side.', history: [{ at: d(3), what: 'Project request came in from the website' }] },
+    { id: 'lead:s3', Name: 'Daniel P.', Phone: '(405) 555-0110', Address: 'Deer Creek, OKC 73012', Service: 'Theater + Smart home', status: 'walkthrough', createdAt: d(50), scheduledFor: day(1) + 'T10:00', source: 'ic4u.us',
+      request: { services: ['theater', 'smarthome'], answers: { theater: { layout: '7.1.4 Atmos or bigger', room: 'Dedicated theater room', gear: 'Spec and supply it for me' }, smarthome: { what: ['Lights & switches', 'Shades', 'Scenes / one app for everything'], platform: 'Control4 / pro system' } }, property: 'New construction', timeline: '1–3 months', budget: '$15,000+', contact: 'Call' }, history: [{ at: d(50), what: 'Project request came in from the website' }] },
+    { id: 'lead:s4', Name: 'Hall Park Dental', Phone: '(405) 555-0166', Address: 'Norman, OK 73072', Service: 'Network + Audio', status: 'booked', createdAt: d(140), finalPrice: 2450, deposit: 1225, scheduledFor: day(3) + 'T09:00', crew: 'Amir + helper', source: 'Referral',
+      request: { services: ['network', 'audio'], answers: { network: { drops: 8, need: ['Ethernet drops', 'WiFi access points'] }, audio: { zones: 3, where: ['Office / store'], system: 'Sonos' } }, property: 'Business', timeline: 'This month', contact: 'Email', company: 'Hall Park Dental' }, history: [{ at: d(140), what: 'Order added by hand (Referral)' }, { at: d(100), what: 'Deposit received $1,225' }, { at: d(100), what: 'Moved to Scheduled' }] },
+    { id: 'lead:s5', Name: 'Chris T.', Phone: '(405) 555-0123', Address: 'Yukon, OK 73099', Service: 'TV mounting', status: 'done', createdAt: d(200), finalPrice: 425, source: 'Thumbtack', history: [{ at: d(30), what: 'Moved to Completed' }] },
+    { id: 'lead:s6', Name: 'Lauren K.', Phone: '(405) 555-0199', Address: 'Moore, OK 73160', Service: 'Cameras', status: 'paid', createdAt: d(400), finalPrice: 1180, paid: 1180, source: 'ic4u.us', history: [{ at: d(60), what: 'Total paid $1,180' }] },
+  ];
+}
+const demoLoad = () => {
+  let list;
+  try { list = JSON.parse(localStorage.getItem(DEMO_KEY) || 'null'); } catch (e) {}
+  if (!list) list = seed();
+  try { // requests sent from the preview's request form
+    const inbox = JSON.parse(localStorage.getItem('ic4u_demo_orders') || '[]');
+    inbox.forEach(o => { if (!list.some(x => x.id === o.id)) list.unshift(o); });
+  } catch (e) {}
+  return list;
+};
+const demoSave = () => { try { localStorage.setItem(DEMO_KEY, JSON.stringify(orders)); } catch (e) {} };
+
 async function api(method, body) {
+  if (demo) return demoApi(body);
   const res = await fetch('/api/admin/leads', { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
   if (!res.ok) throw new Error(res.status === 403 ? 'Your sign-in expired. Reload the page.' : 'Request failed (' + res.status + ')');
   return res.json();
 }
+function demoApi(b) {
+  const now = new Date().toISOString();
+  if (b.action === 'create') {
+    const o = { id: 'lead:demo:' + Date.now(), ...b.lead, createdAt: now, status: b.lead.status || 'contacted', history: [{ at: now, what: 'Order added by hand (' + (b.lead.source || 'Manual') + ')' }] };
+    orders.unshift(o); demoSave(); return { ok: true, lead: o };
+  }
+  const o = orders.find(x => x.id === b.id);
+  if (b.action === 'delete') { orders = orders.filter(x => x.id !== b.id); demoSave(); return { ok: true }; }
+  const log = [];
+  const num = v => (v === '' || v == null || !isFinite(Number(v)) ? null : Number(v));
+  if (b.status && b.status !== o.status) log.push('Moved to ' + LABEL[b.status]);
+  if (b.status) o.status = b.status;
+  if (b.adminNotes != null) o.adminNotes = b.adminNotes;
+  [['finalPrice', 'Quote set to '], ['deposit', 'Deposit received '], ['paid', 'Total paid ']].forEach(([k, t]) => {
+    if (b[k] !== undefined) { const n = num(b[k]); if (n !== (o[k] ?? null)) log.push(n == null ? k + ' cleared' : t + money(n)); o[k] = n; }
+  });
+  if (b.scheduledFor !== undefined) { if ((b.scheduledFor || '') !== (o.scheduledFor || '')) log.push(b.scheduledFor ? 'Scheduled for ' + b.scheduledFor.replace('T', ' ') : 'Schedule cleared'); o.scheduledFor = b.scheduledFor; }
+  if (b.crew !== undefined) o.crew = b.crew;
+  if (b.logNote) log.push(b.logNote);
+  o.history = [...(o.history || []), ...log.map(what => ({ at: now, what }))];
+  o.updatedAt = now; demoSave(); return { ok: true, lead: { ...o } };
+}
+
 async function load() {
   $('refresh').disabled = true;
   try {
     const data = await api('GET');
-    leads = data.leads;
-    $('who').textContent = data.user || '';
-    render();
+    orders = data.leads; user = data.user || '';
   } catch (e) {
-    $('list').replaceChildren(el('div', { class: 'empty err' }, e.message));
+    if (/sign-in/.test(e.message)) { $('view').replaceChildren(el('div', { class: 'empty err' }, e.message)); $('refresh').disabled = false; return; }
+    demo = true; orders = demoLoad();
+    $('demo').replaceChildren(el('div', { class: 'demo' }, 'Preview mode: sample orders saved in this browser only. On ic4u.us this board shows your real orders behind your admin login.'));
   }
+  $('who').textContent = user;
+  render();
   $('refresh').disabled = false;
 }
+
+/* ---------- board / list ---------- */
 function render() {
-  const open = leads.filter(l => ['new', 'contacted', 'booked'].includes(l.status));
+  const open = orders.filter(o => OPEN.includes(o.status));
   const month = new Date().toISOString().slice(0, 7);
-  const won = leads.filter(l => l.status === 'done' && (l.updatedAt || l.createdAt).slice(0, 7) === month);
+  const weekEnd = Date.now() + 7 * 86400000;
+  const collected = orders.filter(o => o.status === 'paid' && (o.updatedAt || o.createdAt).slice(0, 7) === month).reduce((s, o) => s + (o.paid || value(o)), 0);
   const tiles = [
-    ['Need a reply', leads.filter(l => l.status === 'new').length],
-    ['Open jobs', open.length],
-    ['Open pipeline', money(open.reduce((s, l) => s + value(l), 0))],
-    ['Done this month', money(won.reduce((s, l) => s + value(l), 0))],
+    ['Need a reply', orders.filter(o => o.status === 'new').length, orders.some(stale)],
+    ['Open orders', open.length],
+    ['Pipeline', money(open.reduce((s, o) => s + value(o), 0))],
+    ['Next 7 days', orders.filter(o => o.scheduledFor && new Date(o.scheduledFor) <= weekEnd && new Date(o.scheduledFor) >= Date.now() - 86400000 && OPEN.includes(o.status)).length + ' jobs'],
+    ['Owed to you', money(orders.filter(o => ['booked', 'in_progress', 'done'].includes(o.status)).reduce((s, o) => s + balance(o), 0))],
   ];
-  $('tiles').replaceChildren(...tiles.map(([k, v]) => el('div', { class: 'tile' }, el('div', { class: 'lbl' }, k), el('div', { class: 'num' }, v))));
-  const chips = [['open', 'Open'], ['new', 'New'], ['contacted', 'Contacted'], ['booked', 'Booked'], ['done', 'Done'], ['lost', 'Lost'], ['all', 'All']];
-  const search = el('input', { id: 'search', type: 'search', placeholder: 'Search name, phone, address', 'aria-label': 'Search leads', oninput: e => { query = e.target.value.toLowerCase(); renderList(); } });
+  $('tiles').replaceChildren(...tiles.map(([k, v, hot]) => el('div', { class: 'tile' + (hot ? ' hot' : '') }, el('div', { class: 'lbl' }, k), el('div', { class: 'num' }, v))));
+  const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'View' },
+    ...[['board', 'Board'], ['list', 'List']].map(([id, n]) => el('button', { type: 'button', 'aria-pressed': String(mode === id), onclick: () => { mode = id; render(); } }, n)));
+  const pick = el('select', { 'aria-label': 'Stage', style: 'width:auto', onchange: e => { stage = e.target.value; renderView(); } },
+    el('option', { value: 'open' }, 'Open orders'), el('option', { value: 'all' }, 'All orders'), ...STAGES.map(([id, n]) => el('option', { value: id }, n)));
+  pick.value = stage;
+  const search = el('input', { id: 'search', type: 'search', placeholder: 'Search name, phone, address, service', 'aria-label': 'Search orders', oninput: e => { query = e.target.value.toLowerCase(); renderView(); } });
   search.value = query;
-  $('tools').replaceChildren(...chips.map(([id, name]) => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(filter === id), onclick: () => { filter = id; render(); } }, name)), search);
-  renderList();
+  $('tools').replaceChildren(seg, pick, search);
+  renderView();
 }
-function renderList() {
-  let rows = leads.filter(l => filter === 'all' || (filter === 'open' ? ['new', 'contacted', 'booked'].includes(l.status) : l.status === filter));
-  if (query) rows = rows.filter(l => [l.Name, l.Phone, l.Address, l.Service, l.Notes].join(' ').toLowerCase().includes(query));
-  $('list').replaceChildren(...(rows.length ? rows.map(card) : [el('div', { class: 'empty' }, leads.length ? 'No leads match this view.' : 'No leads yet. New bookings from the website will show up here.')]));
+function rows() {
+  let r = orders.filter(o => stage === 'all' || (stage === 'open' ? OPEN.includes(o.status) : o.status === stage));
+  if (query) r = r.filter(o => [o.Name, o.Phone, o.Email, o.Address, services(o), o.Notes, o.adminNotes, o.request && o.request.company].join(' ').toLowerCase().includes(query));
+  return r;
 }
-// Leads made in the estimate maker get booked through a link that carries
-// their id as "ref", so the booking lead and the estimate lead can be paired.
-const byRef = () => Object.fromEntries(leads.filter(x => x.ref).map(x => [x.ref, x]));
-function followUp(l) {
-  const first = (l.Name || '').trim().split(/\s+/)[0] || '';
-  const hrs = (Date.now() - new Date(l.createdAt)) / 3600000;
+function tags(o) {
+  const t = [];
+  if (stale(o)) t.push(el('span', { class: 'tag warn' }, 'Reply ' + ago(o.createdAt).replace(' ago', '') + ' late'));
+  if (o.scheduledFor) t.push(el('span', { class: 'tag when' }, when(o.scheduledFor)));
+  if (o.deposit && !o.paid) t.push(el('span', { class: 'tag ok' }, 'Deposit ' + money(o.deposit)));
+  if (o.request && o.request.timeline === 'ASAP') t.push(el('span', { class: 'tag' }, 'ASAP'));
+  return t;
+}
+function card(o) {
+  const c = el('button', { class: 'ocard ' + o.status, type: 'button', draggable: 'true', onclick: () => openOrder(o.id) },
+    el('div', { class: 'nm' }, o.Name || '(no name)'),
+    el('div', { class: 'sv' }, services(o)),
+    tags(o),
+    el('div', { class: 'ft' }, el('span', {}, (o.source || '') + ' · ' + ago(o.createdAt)), el('b', {}, value(o) ? money(value(o)) : 'Quote')));
+  c.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', o.id));
+  return c;
+}
+function renderView() {
+  const r = rows();
+  if (!orders.length) return $('view').replaceChildren(el('div', { class: 'empty' }, 'No orders yet. Website requests and bookings land here, or add one with + New order.'));
+  if (mode === 'list') {
+    if (!r.length) return $('view').replaceChildren(el('div', { class: 'empty' }, 'No orders match this view.'));
+    return $('view').replaceChildren(el('table', {},
+      el('thead', {}, el('tr', {}, ...['Customer', 'Services', 'Stage', 'Scheduled', 'Value', 'Balance', 'In'].map((h, i) => el('th', { class: i === 1 || i === 6 ? 'hide-sm' : null }, h)))),
+      el('tbody', {}, r.map(o => el('tr', { onclick: () => openOrder(o.id) },
+        el('td', {}, el('b', {}, o.Name || '(no name)'), el('div', { class: 'who', style: 'color:var(--muted)' }, o.Phone || '')),
+        el('td', { class: 'hide-sm' }, services(o)), el('td', {}, el('span', { class: 'pill' }, LABEL[o.status] || o.status)),
+        el('td', {}, when(o.scheduledFor)), el('td', {}, value(o) ? money(value(o)) : '—'), el('td', {}, value(o) ? money(balance(o)) : '—'),
+        el('td', { class: 'hide-sm' }, ago(o.createdAt)))))));
+  }
+  const cols = (stage === 'open' ? STAGES.filter(s => OPEN.includes(s[0])) : stage === 'all' ? STAGES : STAGES.filter(s => s[0] === stage));
+  $('view').replaceChildren(el('div', { class: 'board' }, cols.map(([id, n]) => {
+    const list = r.filter(o => o.status === id);
+    const col = el('div', { class: 'col' }, el('h3', {}, n, el('i', {}, list.length)), list.map(card));
+    col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('over'); });
+    col.addEventListener('dragleave', () => col.classList.remove('over'));
+    col.addEventListener('drop', async e => {
+      e.preventDefault(); col.classList.remove('over');
+      const o = orders.find(x => x.id === e.dataTransfer.getData('text/plain'));
+      if (!o || o.status === id) return;
+      try { const res = await api('POST', { id: o.id, status: id }); Object.assign(o, res.lead); render(); } catch (err) { alertBar(err.message); }
+    });
+    return col;
+  })));
+}
+function alertBar(t) { $('demo').replaceChildren(el('div', { class: 'demo', style: 'background:#FDECEA;border-color:#F3C1BC;color:#8a1c14' }, t)); }
+
+/* ---------- order drawer ---------- */
+function closeDrawer() { $('drawer').classList.remove('open'); $('scrim').classList.remove('open'); $('drawer').setAttribute('aria-hidden', 'true'); }
+$('scrim').addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+function showDrawer(...kids) { const d = $('drawer'); d.replaceChildren(...kids); d.classList.add('open'); $('scrim').classList.add('open'); d.setAttribute('aria-hidden', 'false'); d.scrollTop = 0; }
+function followUp(o) {
+  const first = (o.Name || '').trim().split(/\s+/)[0] || '';
   const hi = 'Hi' + (first ? ' ' + first : '') + ', ';
-  if (hrs < 24) return hi + 'just checking in. I can still hold a time for you this week' + (l.estimateTotal ? ' at the ' + money(l.estimateTotal) + ' price' : '') + '. Grab any open slot at https://ic4u.us/book/ or text me here. — Amir, I Connect 4 U';
-  return hi + 'last check from me. If you still need the job done, grab any open time at https://ic4u.us/book/ or text me here. Thanks! — Amir, I Connect 4 U';
+  if (o.status === 'quoted') return hi + 'just following up on the quote' + (value(o) ? ' (' + money(value(o)) + ')' : '') + '. Happy to answer anything or lock in a date. — Amir, I Connect 4 U';
+  if (o.status === 'done') return hi + 'thanks again for having us out. Your balance is ' + money(balance(o)) + '. If you were happy with the work, a quick Google review helps a ton: https://share.google/fvrsaGc6M80uW8hMI — Amir, I Connect 4 U';
+  if (o.status === 'booked' && o.scheduledFor) return hi + 'confirming we are on for ' + when(o.scheduledFor) + '. Reply here if anything changes. — Amir, I Connect 4 U';
+  return hi + 'this is Amir with I Connect 4 U. Got your request for ' + services(o).toLowerCase() + '. When is a good time for a quick call or walkthrough?';
 }
-function card(l) {
-  const booked = byRef()[l.id];
-  const from = l.ref ? leads.find(x => x.id === l.ref) : null;
-  const digits = (l.Phone || '').replace(/\D/g, '');
+function openOrder(id) {
+  const o = orders.find(x => x.id === id);
+  if (!o) return;
+  const digits = (o.Phone || '').replace(/\D/g, '').slice(-10);
   const msg = el('span', {});
-  const say = (text, bad) => { msg.className = bad ? 'err' : 'saved'; msg.textContent = text; };
-  const status = el('select', { 'aria-label': 'Status' }, Object.keys(STATUS).map(k => el('option', { value: k, selected: l.status === k ? '' : null }, STATUS[k])));
-  const price = el('input', { type: 'number', min: '0', step: '1', inputmode: 'decimal', placeholder: l.estimateTotal ? String(l.estimateTotal) : '' });
-  if (l.finalPrice != null) price.value = l.finalPrice;
-  const notes = el('textarea', { placeholder: 'Your notes: parts to bring, what you quoted, follow-ups' });
-  notes.value = l.adminNotes || '';
-  const save = el('button', { class: 'btn', type: 'button' }, 'Save');
-  save.addEventListener('click', async () => {
-    save.disabled = true;
-    try {
-      const r = await api('POST', { id: l.id, status: status.value, adminNotes: notes.value, finalPrice: price.value });
-      Object.assign(l, r.lead); say('Saved'); render();
-    } catch (e) { say(e.message, true); }
-    save.disabled = false;
-  });
-  const del = el('button', { class: 'btn danger', type: 'button' }, 'Delete');
+  const say = (t, bad) => { msg.className = bad ? 'err' : 'saved'; msg.textContent = t; };
+  const idx = STAGES.findIndex(s => s[0] === o.status);
+  const stageBar = el('div', { class: 'stages', role: 'group', 'aria-label': 'Stage' }, STAGES.map(([sid, n], i) =>
+    el('button', { type: 'button', class: (sid === 'lost' ? 'lost ' : '') + (sid === o.status ? 'cur' : i < idx && o.status !== 'lost' && sid !== 'lost' ? 'past' : ''), onclick: () => save({ status: sid }) }, n)));
+  const req = o.request;
+  const svcBlocks = req ? req.services.map(sid => {
+    const a = (req.answers || {})[sid] || {};
+    const lines = Object.entries(a).filter(([, v]) => v !== '' && v != null && !(Array.isArray(v) && !v.length) && v !== 0).map(([k, v]) => (QL[k] || k) + ': ' + (Array.isArray(v) ? v.join(', ') : v));
+    return el('div', { class: 'svc' }, el('b', {}, SVC[sid] || sid), lines.length ? el('ul', {}, lines.map(l => el('li', {}, l))) : el('div', { class: 'who', style: 'color:var(--muted)' }, 'No details given'));
+  }) : [];
+  const legacy = [['TV size', o['TV size']], ['Mount', o.Mount], ['Wall', o.Wall], ['Wires', o.Wires]].filter(f => f[1]);
+  const estLines = (o['Estimate lines'] || '').split(' | ').filter(Boolean);
+  const facts = [['Phone', o.Phone], ['Email', o.Email || (req && req.email)], ['Company', req && req.company], ['Address', o.Address], ['Property', req && req.property], ['Timeline', req && req.timeline], ['Budget', req && req.budget], ['Reach by', req && req.contact], ['Came from', o.source], ['Received', o.createdAt && new Date(o.createdAt).toLocaleString()]].filter(f => f[1]);
+
+  const f = {};
+  const inp = (k, attrs) => { f[k] = el('input', attrs); f[k].value = o[k] != null ? o[k] : ''; return f[k]; };
+  const notes = el('textarea', { placeholder: 'Parts to bring, what you quoted, gate codes, follow-ups' }); notes.value = o.adminNotes || '';
+  const logNote = el('input', { placeholder: 'Add to the timeline, e.g. "Sent quote PDF by email"' });
+
+  async function save(extra) {
+    const body = extra || {
+      adminNotes: notes.value, finalPrice: f.finalPrice.value, deposit: f.deposit.value, paid: f.paid.value,
+      scheduledFor: f.scheduledFor.value, crew: f.crew.value, logNote: logNote.value.trim() || undefined,
+    };
+    try { const r = await api('POST', { id: o.id, ...body }); Object.assign(o, r.lead); render(); openOrder(o.id); }
+    catch (e) { say(e.message, true); }
+  }
+  const nextStage = STAGES[idx + 1] && o.status !== 'lost' && o.status !== 'paid' ? STAGES[idx + 1] : null;
   let armed = false;
+  const del = el('button', { class: 'btn danger', type: 'button' }, 'Delete');
   del.addEventListener('click', async () => {
-    if (!armed) { armed = true; del.textContent = 'Tap again to delete for good'; setTimeout(() => { armed = false; del.textContent = 'Delete'; }, 4000); return; }
-    del.disabled = true;
-    try { await api('POST', { id: l.id, action: 'delete' }); leads = leads.filter(x => x.id !== l.id); render(); }
-    catch (e) { say(e.message, true); del.disabled = false; }
+    if (!armed) { armed = true; del.textContent = 'Tap again to delete'; setTimeout(() => { armed = false; del.textContent = 'Delete'; }, 4000); return; }
+    try { await api('POST', { id: o.id, action: 'delete' }); orders = orders.filter(x => x.id !== o.id); closeDrawer(); render(); } catch (e) { say(e.message, true); }
   });
-  const facts = [['Phone', l.Phone], ['Address', l.Address], ['TV size', l['TV size']], ['Mount', l.Mount], ['Wall', l.Wall], ['Wires', l.Wires], ['Came from', l.source]].filter(f => f[1]);
-  const lines = (l['Estimate lines'] || '').split(' | ').filter(Boolean).map(t => { const i = t.lastIndexOf(': '); return i < 0 ? [t, ''] : [t.slice(0, i), t.slice(i + 2)]; });
-  return el('div', { class: 'lead ' + l.status },
-    el('div', { class: 'top' },
-      el('div', { class: 'grow' }, el('div', { class: 'name' }, l.Name || '(no name)'), el('div', { class: 'sub' }, (l.Service || 'Job') + ' · ' + ago(l.createdAt))),
-      el('div', { class: 'tot' }, l.finalPrice != null ? money(l.finalPrice) : l.estimateTotal ? 'Est. ' + money(l.estimateTotal) : 'Custom quote'),
-      status),
-    el('div', { class: 'facts' }, facts.map(([k, v]) => el('div', { class: 'fact' }, el('div', { class: 'k' }, k), el('div', {}, v)))),
-    lines.length ? el('div', { class: 'lines' }, lines.map(([n, p]) => el('div', { class: 'line' }, el('span', {}, n), el('span', {}, p)))) : null,
-    l.Notes && l.Notes !== '(none)' ? el('div', { class: 'note' }, el('b', {}, l.sentMessage != null ? 'Your notes: ' : 'Customer notes: '), l.Notes) : null,
-    booked ? el('div', { class: 'link' }, '✓ Filled in the booking form from your estimate link (' + ago(booked.createdAt) + '). Check your calendar for the time.') : null,
-    from ? el('div', { class: 'link' }, '↩ Came from the estimate you sent ' + (from.Name || '') + ' (' + ago(from.createdAt) + ').') : null,
-    l.sentMessage ? el('details', { class: 'sent' }, el('summary', {}, 'Message you sent'), el('div', { class: 'note' }, l.sentMessage)) : null,
-    el('div', { class: 'acts' },
-      digits ? el('a', { class: 'btn', href: 'tel:+1' + digits.slice(-10) }, 'Call') : null,
-      digits ? el('a', { class: 'btn ghost', href: 'sms:+1' + digits.slice(-10) }, 'Text') : null,
-      digits && ['new', 'contacted'].includes(l.status) && !booked && Date.now() - new Date(l.createdAt) > 2 * 3600000
-        ? el('a', { class: 'btn ghost', href: 'sms:+1' + digits.slice(-10) + '?&body=' + encodeURIComponent(followUp(l)) }, 'Follow-up text') : null,
-      l.Address ? el('a', { class: 'btn ghost', target: '_blank', rel: 'noopener', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(l.Address) }, 'Map') : null),
-    el('div', { class: 'mine' },
-      el('div', {}, el('label', {}, 'Final price ($)'), price),
-      el('div', {}, el('label', {}, 'My notes'), notes)),
-    el('div', { class: 'foot' }, save, del, msg));
+
+  showDrawer(
+    el('div', { class: 'dh' },
+      el('div', { class: 'row' }, el('div', { style: 'flex:1' }, el('h2', {}, o.Name || '(no name)'), el('div', { class: 'sub' }, services(o) + (value(o) ? ' · ' + money(value(o)) : ''))),
+        el('button', { class: 'x', type: 'button', 'aria-label': 'Close', onclick: closeDrawer }, '×')),
+      stageBar),
+    el('div', { class: 'db' },
+      el('div', { class: 'sect acts' },
+        digits ? el('a', { class: 'btn', href: 'tel:+1' + digits }, 'Call') : null,
+        digits ? el('a', { class: 'btn ghost', href: 'sms:+1' + digits + '?&body=' + encodeURIComponent(followUp(o)) }, 'Text') : null,
+        o.Email || (req && req.email) ? el('a', { class: 'btn ghost', href: 'mailto:' + (o.Email || req.email) }, 'Email') : null,
+        o.Address ? el('a', { class: 'btn ghost', target: '_blank', rel: 'noopener', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.Address) }, 'Map') : null,
+        nextStage ? el('button', { class: 'btn ghost', type: 'button', onclick: () => save({ status: nextStage[0] }) }, 'Move to ' + nextStage[1] + ' →') : null),
+      el('div', { class: 'sect' }, el('h3', {}, 'Customer'), el('div', { class: 'kv' }, facts.map(([k, v]) => el('div', {}, el('div', { class: 'k' }, k), el('div', { class: 'v' }, v))))),
+      svcBlocks.length || legacy.length ? el('div', { class: 'sect' }, el('h3', {}, 'What they asked for'), svcBlocks,
+        legacy.length ? el('div', { class: 'svc' }, el('b', {}, o.Service || 'Booking'), el('ul', {}, legacy.map(([k, v]) => el('li', {}, k + ': ' + v)), estLines.map(t => el('li', {}, t)))) : null) : null,
+      o.Notes && o.Notes !== '(none)' ? el('div', { class: 'sect' }, el('h3', {}, 'Customer notes'), el('div', { class: 'note' }, o.Notes)) : null,
+      o.sentMessage ? el('div', { class: 'sect' }, el('h3', {}, 'Message you sent'), el('div', { class: 'note' }, o.sentMessage)) : null,
+      el('div', { class: 'sect' }, el('h3', {}, 'Job & money'),
+        el('div', { class: 'grid2' },
+          el('div', {}, el('label', {}, 'Quote / price ($)'), inp('finalPrice', { type: 'number', min: '0', inputmode: 'decimal', placeholder: o.estimateTotal ? 'Est. ' + o.estimateTotal : '' })),
+          el('div', {}, el('label', {}, 'Scheduled for'), inp('scheduledFor', { type: 'datetime-local' })),
+          el('div', {}, el('label', {}, 'Deposit received ($)'), inp('deposit', { type: 'number', min: '0', inputmode: 'decimal' })),
+          el('div', {}, el('label', {}, 'Total paid ($)'), inp('paid', { type: 'number', min: '0', inputmode: 'decimal' }))),
+        el('div', { class: 'full' }, el('label', {}, 'Crew'), inp('crew', { placeholder: 'Who is on this job' })),
+        value(o) ? el('div', { class: 'money' }, el('span', {}, 'Balance due'), el('b', {}, money(balance(o)))) : null,
+        el('div', { class: 'full' }, el('label', {}, 'Your notes'), notes),
+        el('div', { class: 'full' }, el('label', {}, 'Timeline note'), logNote)),
+      el('div', { class: 'sect' }, el('h3', {}, 'Timeline'),
+        el('ul', { class: 'hist' }, [...(o.history || [])].reverse().map(h => el('li', {}, h.what, el('time', {}, new Date(h.at).toLocaleString())))))),
+    el('div', { class: 'foot' }, el('button', { class: 'btn', type: 'button', onclick: () => save() }, 'Save'), del, msg));
 }
+
+/* ---------- new order by hand (phone, Thumbtack, walk-in) ---------- */
+$('add').addEventListener('click', () => {
+  const f = {};
+  const field = (k, label, attrs = {}) => { f[k] = attrs.tag === 'select' ? el('select', {}, attrs.opts.map(x => el('option', {}, x))) : el(attrs.tag || 'input', attrs.tag ? {} : attrs); return el('div', {}, el('label', {}, label), f[k]); };
+  const msg = el('span', { class: 'err' });
+  const svcPick = el('div', { class: 'acts' }, Object.entries(SVC).map(([id, n]) => {
+    const b = el('button', { type: 'button', class: 'btn ghost', 'aria-pressed': 'false', style: 'font-size:.8rem;padding:6px 10px' }, n);
+    b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.style.background = on ? 'var(--amber)' : ''; b.dataset.on = on ? id : ''; });
+    return b;
+  }));
+  showDrawer(
+    el('div', { class: 'dh' }, el('div', { class: 'row' }, el('h2', {}, 'New order'), el('button', { class: 'x', type: 'button', 'aria-label': 'Close', onclick: closeDrawer }, '×')),
+      el('div', { class: 'sub' }, 'For jobs that came by phone, text, Thumbtack or a referral.')),
+    el('div', { class: 'db' },
+      el('div', { class: 'grid2' }, field('Name', 'Customer name'), field('Phone', 'Phone', { type: 'tel' }), field('Email', 'Email', { type: 'email' }), field('source', 'Came from', { tag: 'select', opts: ['Phone', 'Text', 'Thumbtack', 'Referral', 'Google', 'Builder / GC', 'Walk-in'] })),
+      el('div', { class: 'full' }, field('Address', 'Job address')),
+      el('div', { class: 'full' }, el('label', { style: 'font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em' }, 'Services'), svcPick),
+      el('div', { class: 'grid2', style: 'margin-top:10px' }, field('estimateTotal', 'Quote ($)', { type: 'number', min: '0' }), field('status', 'Stage', { tag: 'select', opts: STAGES.map(s => s[1]) })),
+      el('div', { class: 'full' }, field('Notes', 'What they need', { tag: 'textarea' }))),
+    el('div', { class: 'foot' }, el('button', { class: 'btn', type: 'button', onclick: async () => {
+      if (!f.Name.value.trim()) { msg.textContent = 'Add a name.'; return; }
+      const svcs = [...svcPick.children].map(b => b.dataset.on).filter(Boolean);
+      const lead = { Name: f.Name.value, Phone: f.Phone.value, Email: f.Email.value, Address: f.Address.value, Notes: f.Notes.value, source: f.source.value,
+        Service: svcs.map(s => SVC[s]).join(' + ') || 'Job', estimateTotal: Number(f.estimateTotal.value) || null, status: STAGES.find(s => s[1] === f.status.value)[0] };
+      try { const r = await api('POST', { action: 'create', lead }); if (!demo) orders.unshift(r.lead); render(); openOrder(r.lead.id); } catch (e) { msg.textContent = e.message; }
+    } }, 'Add order'), msg));
+});
 $('refresh').addEventListener('click', load);
 load();
 </script>
